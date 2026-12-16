@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanazawa Grand Inn Hotel</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card-wrapper">
+    <article class="hotel-card">
+      
+      <!-- Left: Thumbnail Image & Discount Badge -->
+      <div class="card-media">
+        <img 
+          src="assets/hotel-fuji.jpg" 
+          alt="Scenic view of Mount Fuji framed by cherry blossoms"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80';"
+        >
+        <span class="discount-badge">50% OFF</span>
+      </div>
+
+      <!-- Right: Content Details -->
+      <div class="card-content">
+        
+        <!-- Header: Title & Pricing -->
+        <div class="header-row">
+          <h2 class="hotel-title">Kanazawa Grand Inn Hotel</h2>
+          <div class="price-container">
+            <div class="price-badge-row">
+              <span class="deal-tag">Deal</span>
+              <span class="price-amount">$48</span>
+            </div>
+            <div class="price-subtext">28% less than usual</div>
+          </div>
+        </div>
+
+        <!-- Rating & Location -->
+        <div class="rating-row">
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span class="rating-score">4.8</span>
+          <span class="rating-count">(1,257)</span>
+          <span class="separator-dot" aria-hidden="true">•</span>
+          <span class="location-text">Excellent Location</span>
+        </div>
+
+        <!-- Amenities -->
+        <div class="amenities-row">
+          <!-- 3-Star Hotel -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="9" r="6"/>
+              <path d="M8.5 14.5L6.5 22l5.5-3 5.5 3-2-7.5"/>
+            </svg>
+            <span>3-Star Hotel</span>
+          </div>
+
+          <!-- Free Wifi -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="2.5"/>
+            </svg>
+            <span>Free Wifi</span>
+          </div>
+
+          <!-- Parking -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.7 6.3C18.3 5.5 17.5 5 16.6 5H7.4c-.9 0-1.7.5-2.1 1.3L3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+            <span>Parking</span>
+          </div>
+
+          <!-- Bar -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 22h8"/>
+              <path d="M12 15v7"/>
+              <path d="M17 3H7c0 4.5 3.5 8 5 8s5-3.5 5-8z"/>
+            </svg>
+            <span>Bar</span>
+          </div>
+
+          <!-- Food -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11h16a8 8 0 0 1-16 0z"/>
+              <path d="M9 19h6"/>
+              <path d="M7 6c.5 1 1.5 2 2.5 2"/>
+              <path d="M11 5c.5 1 1.5 2 2.5 2"/>
+              <path d="M15 4c.5 1 1.5 2 2.5 2"/>
+            </svg>
+            <span>Food</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-row">
+          <!-- Favorite Button -->
+          <button class="circle-btn" type="button" aria-label="Add to favorites">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+
+          <!-- Bookmark Button -->
+          <button class="circle-btn" type="button" aria-label="Bookmark hotel">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+
+          <!-- Book Now Button -->
+          <button class="btn-book-now" type="button" aria-label="Book Kanazawa Grand Inn Hotel now">
+            <span>Book Now</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <path d="M8 14h.01"/>
+              <path d="M12 14h.01"/>
+              <path d="M16 14h.01"/>
+              <path d="M8 18h.01"/>
+              <path d="M12 18h.01"/>
+              <path d="M16 18h.01"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+</body>
+</html>

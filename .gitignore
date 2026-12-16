@@ -1,0 +1,16 @@
+# Python virtual environment & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local secrets & OS artifacts
+.env
+.env.*
+.DS_Store
+*.log
+*.bak
+
+# Local tooling / scratch
+.impeccable/
+scratch_test_interactions.js

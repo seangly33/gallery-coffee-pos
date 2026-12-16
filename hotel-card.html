@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanazawa Grand Inn Hotel - Hotel Deal Card</title>
+  <!-- Google Fonts: Plus Jakarta Sans for ultra-clean modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #f7f6fd;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 32px 16px;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Outer Wrapper for presentation */
+    .showcase-container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Main Hotel Card */
+    .hotel-card {
+      width: 100%;
+      max-width: 880px;
+      background: #ffffff;
+      border-radius: 28px;
+      border: 1px solid #edf0f5;
+      box-shadow: 0 10px 30px -5px rgba(27, 25, 59, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.03);
+      display: flex;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px -6px rgba(27, 25, 59, 0.1), 0 6px 14px -3px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Left: Media Thumbnail Section */
+    .card-media {
+      position: relative;
+      width: 310px;
+      min-width: 310px;
+      min-height: 230px;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .hotel-card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    /* Discount Badge */
+    .discount-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background-color: #00c768;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(0, 199, 104, 0.35);
+      user-select: none;
+      z-index: 2;
+    }
+
+    /* Right: Content Information Section */
+    .card-content {
+      flex: 1;
+      padding: 22px 28px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0; /* Prevents flex overflow */
+    }
+
+    /* Header Row: Title & Price */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hotel-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .price-container {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deal-tag {
+      background-color: #f1edff;
+      color: #5c50e6;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 3.5px 12px;
+      border-radius: 9999px;
+      letter-spacing: 0.01em;
+      display: inline-block;
+      user-select: none;
+    }
+
+    .price-amount {
+      font-size: 27px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .price-subtext {
+      font-size: 12px;
+      font-weight: 450;
+      color: #64748b;
+      margin-top: 5px;
+    }
+
+    /* Rating and Location Row */
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+      font-size: 14.5px;
+    }
+
+    .star-icon {
+      color: #f59e0b;
+      display: flex;
+      align-items: center;
+    }
+
+    .star-icon svg {
+      width: 17px;
+      height: 17px;
+      fill: #f59e0b;
+    }
+
+    .rating-score {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .rating-count {
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    .separator-dot {
+      color: #cbd5e1;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .location-text {
+      color: #334155;
+      font-weight: 500;
+    }
+
+    /* Amenities Row */
+    .amenities-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .amenity-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 450;
+      color: #475569;
+    }
+
+    .amenity-item svg {
+      width: 17px;
+      height: 17px;
+      stroke: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Action Buttons Row */
+    .actions-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Circular Utility Button (Heart & Bookmark) */
+    .circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #334155;
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      user-select: none;
+    }
+
+    .circle-btn:hover {
+      border-color: #cbd5e1;
+      background-color: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .circle-btn:active {
+      transform: scale(0.94);
+    }
+
+    .circle-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: #334155;
+      transition: stroke 0.2s, fill 0.2s;
+    }
+
+    /* Toggle state for favorite */
+    .circle-btn.is-active[data-action="favorite"] {
+      border-color: #fecdd3;
+      background-color: #fff1f2;
+    }
+
+    .circle-btn.is-active[data-action="favorite"] svg {
+      fill: #ef4444;
+      stroke: #ef4444;
+      animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Toggle state for bookmark */
+    .circle-btn.is-active[data-action="bookmark"] {
+      border-color: #ddd6fe;
+      background-color: #f5f3ff;
+    }
+
+    .circle-btn.is-active[data-action="bookmark"] svg {
+      fill: #5b4fe6;
+      stroke: #5b4fe6;
+      animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Primary CTA Button: Book Now */
+    .btn-book-now {
+      background-color: #4b46e5;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(75, 70, 229, 0.28);
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-book-now:hover {
+      background-color: #3f39d6;
+      box-shadow: 0 6px 18px rgba(75, 70, 229, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn-book-now:active {
+      transform: scale(0.97);
+    }
+
+    .btn-book-now svg {
+      width: 17px;
+      height: 17px;
+      stroke: #ffffff;
+    }
+
+    /* Toast Notification for interactivity */
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-notice.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hotel-card {
+        flex-direction: column;
+        border-radius: 24px;
+      }
+
+      .card-media {
+        width: 100%;
+        min-width: 100%;
+        height: 220px;
+      }
+
+      .card-content {
+        padding: 20px 22px;
+      }
+
+      .amenities-row {
+        gap: 14px;
+      }
+
+      .actions-row {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .price-container {
+        text-align: left;
+      }
+
+      .actions-row {
+        justify-content: space-between;
+      }
+
+      .btn-book-now {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="showcase-container">
+    <article class="hotel-card" aria-label="Kanazawa Grand Inn Hotel Deal">
+      
+      <!-- Left Thumbnail Media -->
+      <div class="card-media">
+        <img 
+          src="assets/hotel-fuji.jpg" 
+          alt="Scenic view of Mount Fuji framed by cherry blossoms"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80';"
+        />
+        <span class="discount-badge">50% OFF</span>
+      </div>
+
+      <!-- Right Content Details -->
+      <div class="card-content">
+        
+        <!-- Header: Title & Pricing -->
+        <div class="header-row">
+          <h2 class="hotel-title">Kanazawa Grand Inn Hotel</h2>
+          <div class="price-container">
+            <div class="price-badge-row">
+              <span class="deal-tag">Deal</span>
+              <span class="price-amount">$48</span>
+            </div>
+            <div class="price-subtext">28% less than usual</div>
+          </div>
+        </div>
+
+        <!-- Rating & Location -->
+        <div class="rating-row">
+          <span class="star-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </span>
+          <span class="rating-score">4.8</span>
+          <span class="rating-count">(1,257)</span>
+          <span class="separator-dot" aria-hidden="true">•</span>
+          <span class="location-text">Excellent Location</span>
+        </div>
+
+        <!-- Amenities Features Row -->
+        <div class="amenities-row">
+          <!-- 3-Star Hotel -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="9" r="6"/>
+              <path d="M8.5 14.5L6.5 22l5.5-3 5.5 3-2-7.5"/>
+            </svg>
+            <span>3-Star Hotel</span>
+          </div>
+
+          <!-- Free Wifi -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="2.5"/>
+            </svg>
+            <span>Free Wifi</span>
+          </div>
+
+          <!-- Parking -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.7 6.3C18.3 5.5 17.5 5 16.6 5H7.4c-.9 0-1.7.5-2.1 1.3L3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+            <span>Parking</span>
+          </div>
+
+          <!-- Bar -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22h8"/>
+              <path d="M12 15v7"/>
+              <path d="M17 3H7c0 4.5 3.5 8 5 8s5-3.5 5-8z"/>
+            </svg>
+            <span>Bar</span>
+          </div>
+
+          <!-- Food -->
+          <div class="amenity-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11h16a8 8 0 0 1-16 0z"/>
+              <path d="M9 19h6"/>
+              <path d="M7 6c.5 1 1.5 2 2.5 2"/>
+              <path d="M11 5c.5 1 1.5 2 2.5 2"/>
+              <path d="M15 4c.5 1 1.5 2 2.5 2"/>
+            </svg>
+            <span>Food</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons Row -->
+        <div class="actions-row">
+          <!-- Favorite / Heart Button -->
+          <button class="circle-btn" data-action="favorite" aria-label="Add to favorites" title="Save to favorites">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+
+          <!-- Bookmark Button -->
+          <button class="circle-btn" data-action="bookmark" aria-label="Bookmark hotel" title="Bookmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+
+          <!-- Book Now Primary Action -->
+          <button class="btn-book-now" id="btnBookNow" aria-label="Book Kanazawa Grand Inn Hotel now">
+            <span>Book Now</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <path d="M8 14h.01"/>
+              <path d="M12 14h.01"/>
+              <path d="M16 14h.01"/>
+              <path d="M8 18h.01"/>
+              <path d="M12 18h.01"/>
+              <path d="M16 18h.01"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- Interactive Feedback Toast -->
+  <div class="toast-notice" id="toastNotice">
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <script>
+    // Toggle functionality for Favorite & Bookmark buttons
+    document.querySelectorAll('.circle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('is-active');
+        const actionType = btn.getAttribute('data-action');
+        const isActive = btn.classList.contains('is-active');
+        
+        if (actionType === 'favorite') {
+          showToast(isActive ? '❤️ Added to your Favorites' : 'Removed from your Favorites');
+        } else if (actionType === 'bookmark') {
+          showToast(isActive ? '🔖 Saved to your Bookmarks' : 'Removed from Bookmarks');
+        }
+      });
+    });
+
+    // Book Now button action
+    const bookNowBtn = document.getElementById('btnBookNow');
+    bookNowBtn.addEventListener('click', () => {
+      showToast('🎉 Redirecting to reservation checkout for Kanazawa Grand Inn Hotel ($48)...');
+    });
+
+    // Toast helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotice');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>

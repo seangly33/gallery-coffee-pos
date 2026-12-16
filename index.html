@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="light" data-style="espresso">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>GALLERY RESERVE | Enterprise Coffee &amp; Bakery POS</title>
+  <meta name="description" content="Gallery Reserve Coffee &amp; Bakery — Flagship Enterprise Point of Sale Terminal with Real Photography, Dual Currency (USD/KHR), Live Floor Plan, Commerce Hub, and SQLite Sync.">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=3.8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6F4528">
+  <meta name="apple-mobile-web-app-title" content="Gallery POS">
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=3.8">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Koh+Santepheap:wght@700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5.1">
+</head>
+<body data-theme="light" data-style="espresso" data-lang="km">
+  <!-- Ambient Apple Liquid Glass Mesh Backdrop -->
+  <div class="glass-ambient-backdrop" aria-hidden="true">
+    <span class="glass-orb orb-1"></span>
+    <span class="glass-orb orb-2"></span>
+    <span class="glass-orb orb-3"></span>
+    <span class="glass-orb orb-4"></span>
+  </div>
+
+  <div class="pos-app">
+    <div class="pos-app-layout">
+      <!-- ========================================================
+           1. EXECUTIVE NAVIGATION SIDEBAR (GALLERY COFFEE & BAKERY)
+           ======================================================== -->
+      <aside class="pos-sidebar" id="pos-sidebar" aria-label="Main Navigation">
+        <div class="sidebar-top">
+          <!-- Flagship Brand Identity -->
+          <div class="brand-badge-enterprise">
+            <div class="brand-emblem-wrap wordmark-header" aria-label="Gallery Coffee &amp; Bakery Logo">
+              <img src="assets/logo_wordmark.png?v=3.7" alt="Gallery Coffee &amp; Bakery Logo" class="brand-wordmark-img" onerror="this.onerror=null; this.src='assets/logo.png'">
+            </div>
+            <div class="brand-sub-row">
+              <span class="brand-subtitle" data-i18n="brand.subtitle">ហ្គាឡឺរី កាហ្វេ &amp; ប៊េកឃឺរី</span>
+              <span class="brand-tier-pill">POS</span>
+            </div>
+          </div>
+
+          <!-- Primary Operations Navigation -->
+          <div class="sidebar-nav-section">
+            <span class="sidebar-section-label" data-i18n="nav.operations">Operations</span>
+            <nav class="sidebar-nav-list" role="tablist">
+              <button type="button" class="sidebar-nav-link view-nav-btn active" id="btn-nav-pos" data-view="pos" title="Point of Sale Catalog">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.pos">Point of Sale</span>
+              </button>
+
+              <button type="button" class="sidebar-nav-link view-nav-btn" id="btn-nav-tables" data-view="tables" title="Dining Hall &amp; Floor Plan">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M5 7v11"/><path d="M19 7v11"/><path d="M3 11h18"/><path d="M9 11v7"/><path d="M15 11v7"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.tables">Floor Plan</span>
+                <span class="sidebar-meta-pill" id="sidebar-tables-count">13</span>
+              </button>
+
+              <button type="button" class="sidebar-nav-link view-nav-btn" id="btn-nav-hold" data-view="hold" title="Held &amp; Parked Tickets">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"/><line x1="8" y1="9" x2="14" y2="9"/><line x1="8" y1="13" x2="12" y2="13"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.hold">Held Tickets</span>
+                <span class="sidebar-badge-count" id="queue-count-badge">0</span>
+                <span id="nav-hold-count" style="display: none;">0</span>
+              </button>
+
+              <button type="button" class="sidebar-nav-link view-nav-btn" id="btn-nav-online" data-view="online" title="Online &amp; Delivery Dispatch" style="display: none;">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.online">Online Dispatch</span>
+                <span class="sidebar-badge-count accent" id="nav-online-count">0</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Management & Intelligence Navigation -->
+          <div class="sidebar-nav-section">
+            <span class="sidebar-section-label" data-i18n="nav.enterprise">Enterprise</span>
+            <nav class="sidebar-nav-list">
+              <button type="button" class="sidebar-nav-link view-nav-btn" id="btn-nav-dashboard" data-view="dashboard" title="Buy &amp; Sell Commerce Hub">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.dashboard">Commerce Hub</span>
+              </button>
+
+              <button type="button" class="sidebar-nav-link view-nav-btn" id="btn-nav-customers" data-view="customers" title="Loyalty &amp; Customer CRM" style="display: none;">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.customers">Loyalty &amp; CRM</span>
+              </button>
+
+              <button type="button" class="sidebar-nav-link" id="btn-open-analytics" title="Live Shift Performance Report" style="display: none;">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.insights">Shift Insights</span>
+              </button>
+
+              <button type="button" class="sidebar-nav-link" id="btn-open-security-studio" title="Theme Style &amp; Security Settings">
+                <span class="nav-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span class="nav-label" data-i18n="nav.styleSecurity">Style &amp; Security</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Sidebar Bottom: Terminal Operator Shift Card -->
+        <div class="sidebar-bottom">
+          <div class="operator-shift-card">
+            <div class="operator-avatar" id="operator-avatar">BD</div>
+            <div class="operator-meta">
+              <div class="operator-name-row">
+                <span class="operator-name" id="operator-name-display">Barista Da</span>
+                <span class="operator-role-pill" id="operator-role-pill">CASHIER</span>
+              </div>
+              <span class="operator-role" id="operator-shift-sub" data-i18n="operator.role">POS-01 • Flagship Shift</span>
+            </div>
+            <button type="button" class="operator-lock-btn" id="btn-sidebar-logout" title="Lock POS Terminal" aria-label="Lock Terminal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ========================================================
+           2. CENTER MAIN WORKSPACE AREA
+           ======================================================== -->
+      <main class="pos-center-area">
+        <!-- Minimal Boutique Command Bar Header (v4.3) -->
+        <header class="pos-top-action-bar minimal-command-bar">
+          <div class="search-and-filter-wrap">
+            <div class="search-pill-box">
+              <svg class="search-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="search-input" class="search-pill-input" placeholder="ស្វែងរកកាហ្វេ ម៉ាតឆា ម្ហូបខ្មែរ..." data-i18n-placeholder="search.placeholder" autocomplete="off">
+              <span class="search-kbd-hint" aria-hidden="true">/</span>
+              <button type="button" id="clear-search" class="clear-search-pill-btn" title="Clear Search" aria-label="Clear Search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <button type="button" class="filter-pill-btn" id="btn-catalog-filter" title="Browse Official Menu Series" style="display: none;">
+              <span data-i18n="btn.series">Series</span>
+            </button>
+          </div>
+
+          <!-- Compact Right Utility Cluster -->
+          <div class="top-bar-utils">
+            <div class="live-clock-pill" style="display: none;"><span id="live-clock">--:--:--</span></div>
+            <div class="db-status-pill" id="db-status-badge" style="display: none;"><span id="db-status-text">SQLite</span></div>
+
+            <!-- Compact Icon-Only Theme Dots -->
+            <div class="style-switcher-pill icon-dots-only" id="style-switcher-pill" role="group" aria-label="Theme Style">
+              <button type="button" class="style-pill-opt active" data-style-opt="espresso" title="Warm Espresso" aria-label="Warm Espresso Theme">
+                <span class="style-swatch swatch-espresso"></span>
+              </button>
+              <button type="button" class="style-pill-opt" data-style-opt="glass" title="Mint Clean" aria-label="Mint Clean Theme">
+                <span class="style-swatch swatch-glass"></span>
+              </button>
+              <button type="button" class="style-pill-opt" data-style-opt="midnight" title="Midnight Dark" aria-label="Midnight Dark Theme">
+                <span class="style-swatch swatch-midnight"></span>
+              </button>
+            </div>
+
+            <button type="button" class="lang-toggle-pill" id="btn-toggle-lang" title="Switch Language / ប្តូរភាសា">
+              <span class="lang-opt active" data-lang-opt="km">ខ្មែរ</span>
+              <span class="lang-opt" data-lang-opt="en">EN</span>
+            </button>
+
+            <button type="button" class="util-icon-btn" id="btn-toggle-sound" title="Toggle Tactile Sound" aria-label="Toggle Sound">
+              <svg id="sound-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            <button type="button" class="util-icon-btn" id="btn-toggle-theme" style="display: none;">
+              <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24"></svg>
+              <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" style="display: none;"></svg>
+            </button>
+            <button type="button" class="util-icon-btn" id="btn-open-mobile-modal" title="Connect Mobile / Tablet POS" style="display: none;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </button>
+            <button type="button" class="util-icon-btn mobile-cart-icon-btn" id="btn-mobile-header-cart" title="Open Order Ticket">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span class="sidebar-badge-count" id="header-cart-badge">0</span>
+            </button>
+            <!-- Compatibility targets -->
+            <button type="button" id="btn-open-queue" style="display: none;"></button>
+            <button type="button" id="btn-open-gallery-modal" style="display: none;"></button>
+          </div>
+        </header>
+
+        <!-- ========================================================
+             WORKSPACE 1: FLAGSHIP POS CATALOG
+             ======================================================== -->
+        <section class="pos-menu-workspace active" id="pos-workspace" aria-label="Menu Catalog">
+          <!-- Compact Official Shop Banner Hidden for Clean Boutique Focus -->
+          <div class="flagship-hero-banner compact-shop-bar" style="display: none;">
+            <img src="assets/gallery_official_banner.jpg" alt="Gallery Coffee &amp; Bakery Official Banner" class="hero-banner-bg" onerror="this.src='assets/hero_cafe_banner.jpg'">
+            <div class="hero-banner-scrim"></div>
+            <div class="hero-banner-content">
+              <div class="hero-left-group">
+                <div class="hero-eyebrow">
+                  <span class="hero-eyebrow-dot"></span>
+                  <span data-i18n="hero.eyebrow">ហ្គាឡឺរី កាហ្វេ • ភ្នំពេញ BKK1</span>
+                  <span class="hero-rate-chip">$1 = ៛4,000</span>
+                  <a href="https://web.facebook.com/profile.php?id=100054574084908" target="_blank" rel="noopener noreferrer" class="hero-fb-chip" title="Open Official Facebook Page">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg>
+                    <span>Gallery Coffee &amp; Bakery</span>
+                  </a>
+                </div>
+                <h1 class="menu-main-title" data-i18n="hero.title">ម៉ឺនុយកាហ្វេ អាហារ និងនំប៉័ង</h1>
+              </div>
+
+              <div class="hero-right-controls">
+                <div class="pos-table-selection-strip" id="pos-table-strip">
+                  <span class="table-current-badge" id="pos-active-table-badge">Table: <strong>Not Assigned</strong></span>
+                  <button type="button" class="table-strip-link-btn primary" id="btn-strip-choose-table">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    <span data-i18n="btn.floorPlan">Floor Plan</span>
+                  </button>
+                  <button type="button" class="table-strip-link-btn" id="btn-strip-add-table" data-i18n="btn.addTable">+ Table</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reference Concept: Category Section Header + Square Icon Tiles -->
+          <div class="section-heading-row">
+            <h2 class="section-heading-title" data-i18n="section.category">Category</h2>
+            <div class="cat-scroll-controls">
+              <button type="button" class="cat-scroll-btn prev" id="btn-cat-prev" aria-label="Scroll left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              </button>
+              <button type="button" class="cat-scroll-btn next" id="btn-cat-next" aria-label="Scroll right">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Square Tiles -->
+          <div class="category-pills-bar" id="category-pills-bar">
+            <!-- Populated dynamically by JS with crisp square icon tiles -->
+          </div>
+
+          <!-- Always-Visible Apple Glass Quick Table Selector Bar -->
+          <div class="quick-table-glass-bar" id="quick-table-glass-bar" aria-label="Quick Table Selector">
+            <div class="quick-table-bar-lead">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M5 7v11"/><path d="M19 7v11"/><path d="M3 11h18"/></svg>
+              <span class="quick-table-bar-label" data-i18n="table.quickBar">Quick Table</span>
+              <span class="quick-table-avail-pill" id="quick-table-avail-pill">10/13</span>
+            </div>
+            <div class="pos-table-chips-scroll" id="pos-table-chips-scroll"></div>
+            <div class="quick-table-bar-actions">
+              <button type="button" class="quick-tbl-action-btn release-btn" id="btn-quick-release-table" style="display: none;" data-i18n="table.release">Release</button>
+              <button type="button" class="quick-tbl-action-btn inspect-btn" id="btn-quick-inspect-tables">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span data-i18n="table.viewOrders">View Orders</span>
+              </button>
+              <button type="button" class="quick-tbl-action-btn add-btn" id="btn-quick-add-table">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span data-i18n="btn.addTable">+ Table</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reference Concept: Special Menu Section Header -->
+          <div class="section-heading-row menu-section-head">
+            <h2 class="section-heading-title" data-i18n="section.specialMenu">Special Menu for you</h2>
+            <span class="catalog-items-count" id="visible-items-count">0 items</span>
+          </div>
+
+          <!-- Product Photography Grid -->
+          <div class="products-scroll-area">
+            <div class="product-grid" id="product-grid">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             WORKSPACE 2: FLOOR PLAN & DINING HALL
+             ======================================================== -->
+        <section class="tables-workspace" id="tables-workspace" style="display: none;" aria-label="Table &amp; Floor Plan Management">
+          <div class="workspace-panel-container">
+            <div class="workspace-header-bar">
+              <div class="workspace-title-group">
+                <div class="dash-badge-tag" data-i18n="tables.badge">Floor 1 Dining Hall</div>
+                <h2 data-i18n="tables.title">Table Map &amp; Seating Management</h2>
+                <p data-i18n="tables.subtitle">Real-time table occupancy, active bill totals, and guest dining timers across the main hall</p>
+              </div>
+
+              <div class="tables-header-controls">
+                <div class="controls-inline-row">
+                  <div class="floor-badge-tag active" id="floor-plan-total-badge" data-i18n="tables.hallBadge">Main Hall • 13 Tables</div>
+                  <div class="floor-zone-tabs" id="floor-zone-tabs">
+                    <button type="button" class="floor-zone-tab active" data-zone="all" data-i18n="table.allZones">All Zones</button>
+                    <button type="button" class="floor-zone-tab" data-zone="floor-1" data-i18n="table.zoneMain">Main Hall</button>
+                    <button type="button" class="floor-zone-tab" data-zone="outdoor" data-i18n="table.zoneOutdoor">Terrace</button>
+                    <button type="button" class="floor-zone-tab" data-zone="vip" data-i18n="table.zoneVip">VIP Lounge</button>
+                  </div>
+                  <button type="button" class="dash-action-btn primary" id="btn-open-add-table-modal">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span data-i18n="tables.addBtn">Add Table</span>
+                  </button>
+                </div>
+
+                <div class="table-filter-chips">
+                  <button type="button" class="tbl-filter-chip active" data-filter="all" data-i18n="tables.all">All (13)</button>
+                  <button type="button" class="tbl-filter-chip available" data-filter="available" data-i18n="tables.available">Available</button>
+                  <button type="button" class="tbl-filter-chip occupied" data-filter="occupied" data-i18n="tables.occupied">Occupied</button>
+                  <button type="button" class="tbl-filter-chip reserved" data-filter="reserved" data-i18n="tables.reserved">Reserved</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="floor-plan-split-layout">
+              <div class="floor-plan-grid" id="floor-plan-grid"></div>
+              <aside class="table-order-inspector" id="table-order-inspector" aria-label="Selected Table Order Details">
+                <!-- Populated dynamically by renderTableOrderInspector() -->
+              </aside>
+            </div>
+
+            <div class="tables-footer-bar">
+              <div class="tables-legend">
+                <span class="legend-item"><span class="legend-dot available"></span> <span data-i18n="tables.available">Available</span></span>
+                <span class="legend-item"><span class="legend-dot occupied"></span> <span data-i18n="tables.occupied">Occupied</span></span>
+                <span class="legend-item"><span class="legend-dot reserved"></span> <span data-i18n="tables.reserved">Reserved</span></span>
+                <span class="legend-item"><span class="legend-dot billed"></span> <span data-i18n="tables.billed">Billed</span></span>
+              </div>
+              <div class="tables-actions-group">
+                <button type="button" class="action-outline-btn" id="btn-release-table" data-i18n="tables.release">Release Table</button>
+                <button type="button" class="action-primary-btn" id="btn-seat-current-table">
+                  <span data-i18n="tables.assign">Assign Selected Table</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             WORKSPACE 3: HELD & PARKED ORDERS QUEUE
+             ======================================================== -->
+        <section class="tables-workspace" id="hold-workspace" style="display: none;" aria-label="Held Tickets Management">
+          <div class="workspace-panel-container">
+            <div class="workspace-header-bar">
+              <div class="workspace-title-group">
+                <div class="dash-badge-tag" data-i18n="hold.badge">Active Queue</div>
+                <h2 data-i18n="hold.title">Held &amp; Parked Orders</h2>
+                <p data-i18n="hold.subtitle">Resume, inspect, or settle pending customer tickets on hold</p>
+              </div>
+
+              <div class="online-header-controls">
+                <div class="search-box compact">
+                  <input type="text" id="hold-search-input" placeholder="Search ticket # or guest..." data-i18n-placeholder="hold.searchPlaceholder">
+                </div>
+                <div class="channel-filter-chips">
+                  <button type="button" class="hold-tab-btn active" data-type="all"><span data-i18n="hold.all">All</span> (<span id="hold-tab-count-all">0</span>)</button>
+                  <button type="button" class="hold-tab-btn" data-type="dine" data-i18n="mode.dineIn">Dine-in</button>
+                  <button type="button" class="hold-tab-btn" data-type="takeaway" data-i18n="mode.takeaway">Takeaway</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="online-orders-layout">
+              <div class="online-orders-table-wrap">
+                <div class="table-responsive">
+                  <table class="dash-orders-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="common.orderCol">Order #</th>
+                        <th data-i18n="common.timeCol">Time</th>
+                        <th data-i18n="common.customerCol">Customer</th>
+                        <th data-i18n="common.tableModeCol">Table / Mode</th>
+                        <th data-i18n="common.itemsCol">Items</th>
+                        <th data-i18n="common.totalCol">Total</th>
+                        <th data-i18n="common.statusCol">Status</th>
+                        <th data-i18n="common.actionCol">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="hold-orders-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="online-inspect-panel" id="hold-inspect-panel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             WORKSPACE 4: CUSTOMER CRM & LOYALTY PROGRAM
+             ======================================================== -->
+        <section class="customers-workspace" id="customers-workspace" style="display: none;" aria-label="Customer CRM &amp; Loyalty">
+          <div class="workspace-panel-container">
+            <div class="workspace-header-bar">
+              <div class="workspace-title-group">
+                <div class="dash-badge-tag" data-i18n="crm.badge">Gallery Rewards</div>
+                <h2 data-i18n="crm.title">Customer Directory &amp; Loyalty</h2>
+                <p data-i18n="crm.subtitle">Manage VIP profiles, reward points (+10 pts / $1), and assign members directly to active tickets</p>
+              </div>
+
+              <div class="cust-header-controls">
+                <div class="search-box compact">
+                  <input type="text" id="cust-search-input" placeholder="Search member name or phone..." data-i18n-placeholder="crm.searchPlaceholder">
+                </div>
+                <button type="button" class="dash-action-btn primary" id="btn-open-add-customer-modal">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span data-i18n="crm.newMember">New Member</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="customers-layout">
+              <div class="featured-customer-card" id="featured-customer-card"></div>
+
+              <div class="customers-directory-wrap">
+                <div class="cust-directory-header">
+                  <h3 data-i18n="crm.membersTitle">Registered Loyalty Members</h3>
+                  <span class="cust-total-count" id="cust-total-count">0 members</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="dash-orders-table cust-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="common.customerCol">Customer</th>
+                        <th data-i18n="crm.phoneCol">Phone Number</th>
+                        <th data-i18n="crm.tierCol">Tier</th>
+                        <th data-i18n="crm.pointsCol">Points</th>
+                        <th data-i18n="crm.spentCol">Total Spent</th>
+                        <th data-i18n="crm.visitsCol">Visits</th>
+                        <th data-i18n="common.actionCol">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cust-directory-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             WORKSPACE 5: ONLINE & DELIVERY DISPATCH
+             ======================================================== -->
+        <section class="online-workspace" id="online-workspace" style="display: none;" aria-label="Online Delivery Dispatch">
+          <div class="workspace-panel-container">
+            <div class="workspace-header-bar">
+              <div class="workspace-title-group">
+                <div class="dash-badge-tag" data-i18n="online.badge">Omnichannel Dispatch</div>
+                <h2 data-i18n="online.title">Online &amp; Delivery Orders</h2>
+                <p data-i18n="online.subtitle">Unified live feed from Foodpanda, GrabFood, Gallery Reserve App, and direct phone orders</p>
+              </div>
+
+              <div class="online-header-controls">
+                <div class="channel-filter-chips">
+                  <button type="button" class="channel-chip active" data-channel="all" data-i18n="online.allChannels">All Channels</button>
+                  <button type="button" class="channel-chip fp" data-channel="foodpanda"><span class="channel-dot fp"></span>Foodpanda</button>
+                  <button type="button" class="channel-chip gb" data-channel="grab"><span class="channel-dot gb"></span>GrabFood</button>
+                  <button type="button" class="channel-chip app" data-channel="app"><span class="channel-dot app"></span>Gallery App</button>
+                  <button type="button" class="channel-chip phone" data-channel="phone"><span class="channel-dot phone"></span><span data-i18n="online.phoneChannel">Phone</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="online-orders-layout">
+              <div class="online-orders-table-wrap">
+                <div class="online-status-tabs">
+                  <button type="button" class="online-tab-btn active" data-status="all"><span data-i18n="common.all">All</span> (<span id="online-count-all">0</span>)</button>
+                  <button type="button" class="online-tab-btn" data-status="pending"><span data-i18n="online.pending">Pending</span> (<span id="online-count-pending">0</span>)</button>
+                  <button type="button" class="online-tab-btn" data-status="kitchen"><span data-i18n="online.kitchen">In Kitchen</span> (<span id="online-count-kitchen">0</span>)</button>
+                  <button type="button" class="online-tab-btn" data-status="delivery"><span data-i18n="online.delivery">Out for Delivery</span> (<span id="online-count-delivery">0</span>)</button>
+                  <button type="button" class="online-tab-btn" data-status="completed" data-i18n="online.completed">Completed</button>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="dash-orders-table online-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="online.channelOrderCol">Channel / Order #</th>
+                        <th data-i18n="common.timeCol">Time</th>
+                        <th data-i18n="common.customerCol">Customer</th>
+                        <th data-i18n="online.destCol">Destination</th>
+                        <th data-i18n="common.itemsCol">Items</th>
+                        <th data-i18n="common.totalCol">Total</th>
+                        <th data-i18n="common.statusCol">Status</th>
+                        <th data-i18n="common.actionCol">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="online-orders-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="online-inspect-panel" id="online-inspect-panel">
+                <div class="empty-state-panel">
+                  <div class="empty-state-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                  </div>
+                  <h3 data-i18n="online.selectTitle">Select a Delivery Order</h3>
+                  <p data-i18n="online.selectDesc">Click any order row to view driver details, verify items, and advance dispatch status.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             WORKSPACE 6: EXECUTIVE COMMERCE HUB (BUY / SELL / INVENTORY)
+             ======================================================== -->
+        <section class="dashboard-workspace" id="dashboard-workspace" style="display: none;" aria-label="Executive Commerce Hub">
+          <div class="dashboard-container">
+            <div class="dash-header-row">
+              <div class="dash-title-block">
+                <div class="dash-badge-tag" data-i18n="dash.badge">Executive Commerce Intelligence</div>
+                <h2 data-i18n="dash.title">Gallery Buy &amp; Sell Ledger</h2>
+                <p data-i18n="dash.subtitle">Live P&amp;L telemetry tracking customer revenue, supplier procurement, and raw material stock</p>
+              </div>
+
+              <div class="dash-controls-block">
+                <div class="dash-time-filters" role="group" aria-label="Time Filter">
+                  <button type="button" class="time-filter-btn active" data-period="today" data-i18n="dash.today">Today</button>
+                  <button type="button" class="time-filter-btn" data-period="yesterday" data-i18n="dash.yesterday">Yesterday</button>
+                  <button type="button" class="time-filter-btn" data-period="week" data-i18n="dash.week">7 Days</button>
+                  <button type="button" class="time-filter-btn" data-period="all" data-i18n="dash.allTime">All Time</button>
+                </div>
+
+                <button type="button" class="dash-action-btn primary" id="btn-open-record-buy" title="Log New Raw Material Purchase">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span data-i18n="dash.recordBuy">Record Purchase</span>
+                </button>
+                <button type="button" class="dash-action-btn" id="btn-export-csv" title="Export Ledger to CSV">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="dash.exportCsv">Export CSV</span>
+                </button>
+                <button type="button" class="dash-action-btn" id="btn-refresh-dashboard" title="Refresh Live SQLite Data">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span data-i18n="dash.sync">Sync</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Executive KPI Cards -->
+            <div class="dash-kpi-grid">
+              <div class="dash-kpi-card revenue-card">
+                <div class="kpi-top-row">
+                  <div class="kpi-icon-wrap emerald">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  </div>
+                  <div class="kpi-badge positive" data-i18n="dash.sellInflow">Sell Inflow</div>
+                </div>
+                <div class="kpi-content">
+                  <div class="kpi-label" data-i18n="dash.kpiSell">Gross Revenue (Sells)</div>
+                  <div class="kpi-value" id="dash-gross-revenue">$0.00</div>
+                  <div class="kpi-sub" id="dash-gross-riel">៛0 KHR</div>
+                </div>
+              </div>
+
+              <div class="dash-kpi-card orders-card">
+                <div class="kpi-top-row">
+                  <div class="kpi-icon-wrap copper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                  </div>
+                  <div class="kpi-badge neutral" data-i18n="dash.buyOutflow">Buy Outflow</div>
+                </div>
+                <div class="kpi-content">
+                  <div class="kpi-label" data-i18n="dash.kpiBuy">Supply Purchases (Buys)</div>
+                  <div class="kpi-value danger-val" id="dash-total-buys">$0.00</div>
+                  <div class="kpi-sub" id="dash-buys-count">0 purchases recorded</div>
+                </div>
+              </div>
+
+              <div class="dash-kpi-card aov-card">
+                <div class="kpi-top-row">
+                  <div class="kpi-icon-wrap gold">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                  </div>
+                  <div class="kpi-badge positive" data-i18n="dash.netMargin">Net Margin</div>
+                </div>
+                <div class="kpi-content">
+                  <div class="kpi-label" data-i18n="dash.kpiProfit">Net Profit (Sells - Buys)</div>
+                  <div class="kpi-value positive-val" id="dash-net-profit">$0.00</div>
+                  <div class="kpi-sub" id="dash-profit-margin">0.0% Profit Margin</div>
+                </div>
+              </div>
+
+              <div class="dash-kpi-card items-card">
+                <div class="kpi-top-row">
+                  <div class="kpi-icon-wrap slate">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  </div>
+                  <div class="kpi-badge primary" id="dash-inventory-badge" data-i18n="dash.stockHealthy">Stock Healthy</div>
+                </div>
+                <div class="kpi-content">
+                  <div class="kpi-label" data-i18n="dash.kpiOrders">Completed Orders</div>
+                  <div class="kpi-value" id="dash-orders-count">0</div>
+                  <div class="kpi-sub" id="dash-orders-types">0 Dine-in • 0 Takeaway</div>
+                </div>
+              </div>
+
+              <!-- Compatibility hidden metrics -->
+              <div style="display: none;">
+                <span id="dash-avg-ticket">$0.00</span>
+                <span id="dash-avg-items">~0.0 items / order</span>
+                <span id="dash-customers-count">0</span>
+                <span id="dash-total-items-sold">0 products prepared</span>
+              </div>
+            </div>
+
+            <!-- Commerce Ledger Tabs (Clean Enterprise Icons, Zero Emojis) -->
+            <div class="commerce-tab-nav">
+              <button type="button" class="commerce-tab-btn active" data-commerce-tab="sells" id="tab-commerce-sells">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span data-i18n="dash.tabSells">Shop Sells (Customer Orders)</span>
+              </button>
+              <button type="button" class="commerce-tab-btn" data-commerce-tab="buys" id="tab-commerce-buys">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                <span data-i18n="dash.tabBuys">Shop Buys (Procurement)</span>
+              </button>
+              <button type="button" class="commerce-tab-btn" data-commerce-tab="inventory" id="tab-commerce-inventory">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span data-i18n="dash.tabInventory">Raw Materials Inventory</span>
+              </button>
+            </div>
+
+            <!-- 1. Sells Ledger -->
+            <div class="commerce-view-pane" id="commerce-pane-sells">
+              <div class="dash-panel ledger-panel">
+                <div class="dash-panel-header">
+                  <div class="dash-panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span data-i18n="dash.salesLedgerTitle">Customer Sales Ledger (SQLite Live)</span>
+                  </div>
+                  <span class="dash-panel-hint" data-i18n="dash.realtimeSynced">Real-time Synced</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="dash-orders-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="common.orderCol">Order #</th>
+                        <th data-i18n="common.timeCol">Time</th>
+                        <th data-i18n="common.customerCol">Customer</th>
+                        <th data-i18n="common.tableModeCol">Type / Table</th>
+                        <th data-i18n="dash.itemsOrderedCol">Items Ordered</th>
+                        <th data-i18n="dash.paymentCol">Payment</th>
+                        <th style="text-align: right;" data-i18n="common.totalCol">Total</th>
+                        <th style="text-align: center;" data-i18n="dash.invoiceCol">Invoice</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-orders-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Buys Ledger -->
+            <div class="commerce-view-pane" id="commerce-pane-buys" style="display: none;">
+              <div class="dash-panel ledger-panel">
+                <div class="dash-panel-header">
+                  <div class="dash-panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    <span data-i18n="dash.procurementTitle">Procurement &amp; Restock Ledger</span>
+                  </div>
+                  <button type="button" class="dash-action-btn primary compact" id="btn-open-record-buy-inline" data-i18n="dash.addPurchaseBtn">+ Add Purchase</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="dash-orders-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="dash.purchaseIdCol">Purchase #</th>
+                        <th data-i18n="dash.dateTimeCol">Date &amp; Time</th>
+                        <th data-i18n="dash.itemPurchasedCol">Item Purchased</th>
+                        <th data-i18n="dash.categoryCol">Category</th>
+                        <th data-i18n="dash.supplierCol">Supplier</th>
+                        <th data-i18n="dash.qtyUnitCol">Qty / Unit</th>
+                        <th data-i18n="dash.unitCostCol">Unit Cost</th>
+                        <th data-i18n="dash.paymentCol">Payment</th>
+                        <th style="text-align: right;" data-i18n="dash.totalCostCol">Total Cost</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-buys-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Inventory Ledger -->
+            <div class="commerce-view-pane" id="commerce-pane-inventory" style="display: none;">
+              <div class="dash-panel ledger-panel">
+                <div class="dash-panel-header">
+                  <div class="dash-panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    <span data-i18n="dash.inventoryTitle">Raw Materials &amp; Stock Thresholds</span>
+                  </div>
+                  <span class="dash-panel-hint" data-i18n="dash.lowStockAlerts">Automated Low-Stock Alerts</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="dash-orders-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="dash.itemNameCol">Item Name</th>
+                        <th data-i18n="dash.categoryCol">Category</th>
+                        <th data-i18n="dash.inStockCol">In Stock</th>
+                        <th data-i18n="dash.unitCol">Unit</th>
+                        <th data-i18n="dash.minThresholdCol">Min Threshold</th>
+                        <th data-i18n="common.statusCol">Status</th>
+                        <th data-i18n="dash.unitCostCol">Unit Cost</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-inventory-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analytics Breakdown Row -->
+            <div class="dash-analytics-row">
+              <div class="dash-panel category-panel">
+                <div class="dash-panel-header">
+                  <div class="dash-panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span data-i18n="dash.salesByCategory">Sales by Menu Category</span>
+                  </div>
+                  <span class="dash-panel-hint" data-i18n="dash.revenueShare">Revenue Share</span>
+                </div>
+                <div class="category-bars-list" id="dash-category-bars"></div>
+              </div>
+
+              <div class="dash-panel payment-panel">
+                <div class="dash-panel-header">
+                  <div class="dash-panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    <span data-i18n="dash.paymentDist">Payment Distribution</span>
+                  </div>
+                  <span class="dash-panel-hint" data-i18n="dash.cashVsCard">Cash vs KHQR &amp; Card</span>
+                </div>
+                <div class="payment-dist-grid" id="dash-payment-grid"></div>
+              </div>
+            </div>
+
+            <!-- Top Products Leaderboard -->
+            <div class="dash-analytics-row bottom-row">
+              <div class="dash-panel top-sellers-panel" style="width: 100%;">
+                <div class="dash-panel-header">
+                  <div class="dash-panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span data-i18n="dash.topSellers">Top 5 Best-Selling Products</span>
+                  </div>
+                  <span class="dash-panel-hint" data-i18n="dash.byUnitsSold">By Units Sold</span>
+                </div>
+                <div class="top-products-ranked-list" id="dash-top-products-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ========================================================
+           3. RIGHT PRECISION ORDER TICKET PANEL
+           ======================================================== -->
+      <aside class="pos-cart-panel ticket-section" id="ticket-section" aria-label="Current Order Ticket">
+        <!-- Mobile Drawer Handle -->
+        <div class="mobile-sheet-handle-bar">
+          <div class="mobile-sheet-drag-handle"></div>
+          <div class="mobile-sheet-title-row">
+            <span class="mobile-sheet-title" data-i18n="ticket.title">Order Ticket</span>
+            <button type="button" class="mobile-sheet-close-btn" id="btn-mobile-close-sheet" aria-label="Close Ticket">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Header ("Order Details" Clean Boutique Style) -->
+        <div class="cart-summary-header">
+          <div class="cart-title-stack">
+            <h2 class="cart-summary-title" data-i18n="ticket.orderDetails">Order Details</h2>
+            <span class="ticket-cashier-sub">Barista Da • 099 98 59 59</span>
+          </div>
+          <div class="cart-header-actions">
+            <button type="button" class="ticket-circle-icon-btn" id="btn-preview-invoice" title="Preview / Print Invoice" aria-label="Preview Invoice">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg>
+            </button>
+            <button type="button" class="ticket-circle-icon-btn danger" id="btn-clear-ticket" title="Clear Current Ticket" aria-label="Clear Current Ticket">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+          <span id="current-mode-label" style="display: none;">DINE-IN</span>
+        </div>
+
+        <!-- Legacy Circular Icon Row Hidden for Clean Layout -->
+        <div class="ticket-icon-actions-row" style="display: none;">
+          <button type="button" class="ticket-circle-icon-btn active" id="btn-ticket-quick-table" title="Floor Plan &amp; Tables"></button>
+          <button type="button" class="ticket-circle-icon-btn" id="btn-ticket-quick-series" title="Browse Menu Posters"></button>
+          <button type="button" class="ticket-circle-icon-btn" id="btn-ticket-quick-disc" title="Apply Discount / Promo"></button>
+          <button type="button" class="ticket-circle-icon-btn" id="btn-hold-ticket" title="Park / Hold Current Ticket" disabled></button>
+        </div>
+
+        <!-- Order Service Mode Pill Bar (Icon-above-label Boutique Style) -->
+        <div class="order-type-segmented-bar boutique-mode-bar" role="radiogroup" aria-label="Order Mode">
+          <button type="button" class="order-type-tab service-type-btn active" data-mode="Dine-in">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span data-i18n="mode.dineIn">Dine-in</span>
+          </button>
+          <button type="button" class="order-type-tab service-type-btn" data-mode="Takeaway">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span data-i18n="mode.takeaway">Takeaway</span>
+          </button>
+          <button type="button" class="order-type-tab service-type-btn" data-mode="Delivery">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+            <span data-i18n="mode.delivery">Delivery</span>
+          </button>
+        </div>
+
+        <!-- Reference Grey/Mint Order & Table Meta Strip -->
+        <div class="cart-order-meta-strip">
+          <div class="meta-strip-col order-col">
+            <span class="meta-col-label" data-i18n="ticket.orderCol">Order</span>
+            <span class="ticket-id-badge" id="current-ticket-id">#GAL-9404</span>
+          </div>
+          <div class="meta-strip-col table-col">
+            <span class="meta-col-label" data-i18n="ticket.tableCol">Table</span>
+            <div class="meta-strip-input-row">
+              <input type="text" id="customer-table-input" class="cart-meta-input table-input" placeholder="Table #" data-i18n-placeholder="ticket.tablePlaceholder">
+              <button type="button" class="ticket-table-pick-btn" id="btn-ticket-pick-table" title="Choose Table">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="meta-strip-col guest-col">
+            <input type="text" id="customer-name-input" class="cart-meta-input guest-inline-input" placeholder="Guest Name" data-i18n-placeholder="ticket.guestPlaceholder">
+          </div>
+          <input type="hidden" id="order-service-note" value="">
+        </div>
+
+        <!-- Scrollable Ticket Line Items -->
+        <div class="cart-items-scroll-area" id="cart-items-container"></div>
+
+        <!-- Financial Summary & Checkout Controls -->
+        <div class="cart-summary-footer">
+          <!-- Quick Discount Chips & Promo Entry -->
+          <div class="cart-promo-row" id="promo-container">
+            <div class="discount-quick-bar" id="discount-quick-chips">
+              <span class="quick-disc-label" data-i18n="ticket.disc">DISC</span>
+              <button type="button" class="disc-preset-chip" data-disc-pct="5">5%</button>
+              <button type="button" class="disc-preset-chip" data-disc-pct="10">10%</button>
+              <button type="button" class="disc-preset-chip" data-disc-pct="15">15%</button>
+              <button type="button" class="disc-preset-chip custom-btn" id="btn-open-discount-modal" data-i18n="ticket.custom">+ Custom</button>
+            </div>
+            <div class="promo-bar" id="promo-input-group" style="display: none;">
+              <input type="text" id="promo-input" class="promo-input" placeholder="Promo code (GALLERY10, MATCHA15)" data-i18n-placeholder="ticket.promoPlaceholder">
+              <button type="button" id="btn-apply-promo" class="apply-promo-btn" data-i18n="ticket.apply">Apply</button>
+            </div>
+            <div id="active-promo-chip" class="active-promo-chip" style="display: none;">
+              <span id="active-promo-text">10% Discount</span>
+              <div class="promo-chip-actions">
+                <button type="button" id="btn-edit-promo" class="edit-promo-btn" title="Edit Discount" data-i18n="common.edit">Edit</button>
+                <button type="button" id="btn-remove-promo" class="remove-promo-btn" title="Remove Discount">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabular Price Breakdown -->
+          <div class="cart-price-breakdown">
+            <div class="price-row">
+              <span data-i18n="ticket.subtotal">Subtotal</span>
+              <span id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="price-row discount-row" id="summary-discount-row">
+              <span id="summary-edit-disc-hint" data-i18n="ticket.discount">Discount</span>
+              <span id="summary-discount">-$0.00</span>
+            </div>
+            <span id="summary-tax" style="display: none;">$0.00</span>
+            <div class="price-row grand-total-row">
+              <span data-i18n="ticket.totalDue">Total Due</span>
+              <span id="summary-total">$0.00</span>
+            </div>
+            <div class="cart-riel-note" id="summary-riel-note">
+              (≈ 0 ៛ KHR @ 4,000)
+            </div>
+          </div>
+
+          <!-- Clean Checkout Action Row -->
+          <div class="ticket-split-cta-row boutique-cta-row">
+            <button type="button" class="ticket-hold-pill-btn" id="btn-ticket-hold-pill" disabled>
+              <span data-i18n="ticket.printHold">Hold</span>
+            </button>
+            <button type="button" class="fast-cash-express-btn fire-orange-btn" id="btn-fast-cash-pay" title="Instant Exact Cash Settlement" disabled style="display: none;">
+              <span data-i18n="ticket.fireCash">Express</span>
+            </button>
+            <button type="button" class="place-order-cta-btn charge-btn" id="btn-checkout" disabled>
+              <span data-i18n="ticket.checkout">Charge &amp; Checkout</span>
+              <span class="cta-amount-pill" id="btn-charge-amount">$0.00</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile Slide-Up Backdrop -->
+  <div class="ticket-backdrop" id="ticket-backdrop"></div>
+
+  <!-- ========================================================
+       MODAL: MENU SERIES GALLERY LIGHTBOX
+       ======================================================== -->
+  <div class="modal-overlay" id="gallery-lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container gallery-modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="lightbox-series-title" data-i18n="gallery.title">Signature Menu Series</h2>
+          <p id="lightbox-series-sub" data-i18n="gallery.subtitle">Gallery Reserve Curated Collections</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="gallery-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" style="gap: 14px;">
+        <div class="poster-preview-display">
+          <img id="lightbox-main-img" src="assets/drinks/gallery_cafe.png" alt="Menu Series">
+        </div>
+        <div class="poster-thumbs-bar" id="lightbox-thumbs-bar"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-footer-hint" data-i18n="gallery.hint">Jump straight to any series in the POS catalog</span>
+        <button type="button" class="charge-btn" id="btn-filter-from-lightbox">
+          <span data-i18n="gallery.filterBtn">Filter Catalog to Series</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 1: BEVERAGE & KITCHEN CUSTOMIZER
+       ======================================================== -->
+  <div class="modal-overlay" id="customizer-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="cust-item-title" data-i18n="cust.modalTitle">Customize Item</h2>
+          <p id="cust-item-desc" data-i18n="cust.modalDesc">Select size, temperature, milk, sweetness, and toppings</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="cust-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body" id="customizer-modal-body">
+        <div class="customizer-group" id="cust-group-sizes">
+          <div class="customizer-section-title" data-i18n="cust.cupSize">Cup Size</div>
+          <div class="pill-options-grid" id="cust-size-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-temp">
+          <div class="customizer-section-title" data-i18n="cust.prepStyle">Preparation Style</div>
+          <div class="pill-options-grid" id="cust-temp-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-milk">
+          <div class="customizer-section-title" data-i18n="cust.milkSel">Milk Selection</div>
+          <div class="pill-options-grid" id="cust-milk-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-sweetness">
+          <div class="customizer-section-title" data-i18n="cust.sweetnessLevel">Sweetness Level</div>
+          <div class="pill-options-grid" id="cust-sweetness-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-ice">
+          <div class="customizer-section-title" data-i18n="cust.iceLevel">Ice Level</div>
+          <div class="pill-options-grid" id="cust-ice-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-addons">
+          <div class="customizer-section-title" data-i18n="cust.toppings">Craft Toppings &amp; Add-ons</div>
+          <div class="addons-stack" id="cust-addon-options"></div>
+        </div>
+
+        <!-- Spicy Noodles (Level 0-7) -->
+        <div class="customizer-group" id="cust-group-spice-level" style="display: none;">
+          <div class="customizer-section-title flex-between">
+            <span data-i18n="cust.spiceIntensity">Spice Intensity (0 - 7)</span>
+            <span class="level7-hot-tag" id="cust-spice-selected-tag">Level 7</span>
+          </div>
+          <div class="spice-level-grid" id="cust-spice-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-noodle-type" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.noodleType">Noodle Type</div>
+          <div class="pill-options-grid" id="cust-noodle-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-noodle-addons" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.noodleExtras">Noodle Extras</div>
+          <div class="addons-stack" id="cust-noodle-addon-options"></div>
+        </div>
+
+        <!-- Fast Food -->
+        <div class="customizer-group" id="cust-group-ff-combo" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.mealSel">Meal Selection</div>
+          <div class="pill-options-grid" id="cust-ff-combo-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-ff-sauce" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.dipSauce">Complimentary Dipping Sauce</div>
+          <div class="pill-options-grid" id="cust-ff-sauce-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-ff-addons" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.extraToppings">Extra Toppings</div>
+          <div class="addons-stack" id="cust-ff-addon-options"></div>
+        </div>
+
+        <!-- Khmer Kitchen -->
+        <div class="customizer-group" id="cust-group-kh-side" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.khSide">Rice, Baguette &amp; Noodles</div>
+          <div class="pill-options-grid" id="cust-kh-side-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-kh-spice" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.khSpice">Spiciness Preference</div>
+          <div class="pill-options-grid" id="cust-kh-spice-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-kh-dip" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.khDip">Traditional Dipping Sauce</div>
+          <div class="pill-options-grid" id="cust-kh-dip-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-kh-combo" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.khCombo">Meal Combo Upgrade</div>
+          <div class="pill-options-grid" id="cust-kh-combo-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-kh-addons" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.khExtras">Authentic Kitchen Extras</div>
+          <div class="addons-stack" id="cust-kh-addon-options"></div>
+        </div>
+
+        <!-- Combo Sets -->
+        <div class="customizer-group" id="cust-group-combo-drink" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.comboBev">Included Beverage</div>
+          <div class="pill-options-grid" id="cust-combo-drink-options"></div>
+        </div>
+
+        <div class="customizer-group" id="cust-group-combo-side" style="display: none;">
+          <div class="customizer-section-title" data-i18n="cust.comboSide">Included Side Dish</div>
+          <div class="pill-options-grid" id="cust-combo-side-options"></div>
+        </div>
+
+        <div class="customizer-group">
+          <div class="customizer-section-title" id="cust-note-title" data-i18n="cust.noteTitle">Barista / Kitchen Note (Optional)</div>
+          <input type="text" id="cust-note-input" class="ticket-input" placeholder="e.g. Extra hot, light foam, sauce on side..." data-i18n-placeholder="cust.notePh">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <span class="modal-price-label" data-i18n="cust.unitPrice">Configured Unit Price</span>
+          <div class="modal-unit-price" id="cust-price-display">$0.00</div>
+        </div>
+        <button type="button" class="charge-btn" id="btn-save-custom-item">
+          <span data-i18n="cust.addToTicket">Add to Order Ticket</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: CHECKOUT & BILL SETTLEMENT
+       ======================================================== -->
+  <div class="modal-overlay" id="payment-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container payment-keypad-modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group modal-title-with-logo">
+          <img src="assets/logo_wordmark.png?v=3.7" alt="Gallery Coffee &amp; Bakery" class="modal-brand-wordmark" onerror="this.onerror=null; this.src='assets/logo.png'">
+          <div>
+            <h2 data-i18n="pay.title">Bill Settlement &amp; Checkout</h2>
+            <p id="pay-modal-order-tag">Order #GAL-9404 • Mode: Dine-in</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="pay-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="payment-split-body">
+        <div class="payment-summary-col">
+          <div class="pay-ticket-header">
+            <div class="pay-ticket-badges">
+              <span class="pay-tag-chip" id="pay-ticket-type-tag">DINE-IN</span>
+              <span class="pay-table-tag" id="pay-ticket-table-tag">Counter</span>
+            </div>
+            <span class="pay-cust-name" id="pay-ticket-customer-tag">Walk-in Guest</span>
+          </div>
+
+          <div class="pay-items-scroll-list" id="pay-items-scroll-list"></div>
+
+          <div class="pay-summary-block">
+            <div class="pay-sum-row">
+              <span data-i18n="ticket.subtotal">Subtotal</span>
+              <span id="pay-subtotal-val">$0.00</span>
+            </div>
+            <div class="pay-sum-row discount-row" id="pay-discount-row" style="display: none; cursor: pointer;" title="Edit Discount">
+              <span class="disc-label-with-edit">
+                <span data-i18n="ticket.discount">Discount</span>
+                <span class="edit-disc-hint" id="pay-edit-disc-hint" data-i18n="common.edit">Edit</span>
+              </span>
+              <span id="pay-discount-val" class="discount-val-accent">-$0.00</span>
+            </div>
+            <div class="pay-sum-row">
+              <span data-i18n="ticket.taxZero">Tax (0%)</span>
+              <span>$0.00</span>
+            </div>
+            <div class="pay-sum-row total">
+              <span data-i18n="ticket.totalDue">Total Due</span>
+              <span id="pay-total-val">$0.00</span>
+            </div>
+            <div class="pay-riel-note" id="pay-riel-val">(≈ 0 ៛ KHR)</div>
+          </div>
+        </div>
+
+        <div class="payment-keypad-col">
+          <div class="pay-due-green-banner">
+            <div class="due-banner-label" data-i18n="pay.dueLabel">Total Amount Due</div>
+            <div class="due-banner-amount" id="pay-modal-total-tag">$0.00</div>
+            <div class="due-banner-riel" id="pay-modal-riel-tag">៛0 KHR</div>
+          </div>
+
+          <div class="pay-fast-discount-strip">
+            <span class="pay-disc-strip-label" data-i18n="pay.discLabel">Discount:</span>
+            <button type="button" class="pay-disc-chip" data-pct="0" data-i18n="pay.none">None</button>
+            <button type="button" class="pay-disc-chip" data-pct="5">5%</button>
+            <button type="button" class="pay-disc-chip" data-pct="10">10%</button>
+            <button type="button" class="pay-disc-chip" data-pct="15">15%</button>
+            <button type="button" class="pay-disc-chip" data-pct="20">20%</button>
+            <button type="button" class="pay-disc-chip" data-pct="30">30%</button>
+            <button type="button" class="pay-disc-chip custom" id="btn-pay-modal-custom-disc" data-i18n="pay.more">+ More</button>
+          </div>
+
+          <div class="payment-tabs keypad-style">
+            <button type="button" class="pay-tab-btn active" data-method="cash">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <span data-i18n="pay.cash">Cash</span>
+            </button>
+            <button type="button" class="pay-tab-btn" data-method="qr">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 19h3"/></svg>
+              <span data-i18n="pay.khqr">KHQR</span>
+            </button>
+            <button type="button" class="pay-tab-btn" data-method="card">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              <span data-i18n="pay.card">Card</span>
+            </button>
+            <button type="button" class="pay-tab-btn" data-method="split">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+              <span data-i18n="pay.split">Split</span>
+            </button>
+          </div>
+
+          <div class="pay-method-view-wrap">
+            <!-- Cash Keypad -->
+            <div class="pay-view-pane active" id="pane-cash">
+              <div class="keypad-display-row">
+                <span class="currency-prefix">$</span>
+                <input type="text" id="cash-tender-input" class="keypad-input-screen" placeholder="0.00" readonly>
+                <button type="button" class="keypad-backspace-btn" id="btn-keypad-backspace" title="Backspace">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+                </button>
+              </div>
+
+              <div class="quick-cash-chips-row">
+                <button type="button" class="fast-cash-btn exact-btn" id="fast-cash-exact" data-i18n="pay.exact">Exact</button>
+                <button type="button" class="fast-cash-btn" data-val="1">$1</button>
+                <button type="button" class="fast-cash-btn" data-val="2">$2</button>
+                <button type="button" class="fast-cash-btn" data-val="5">$5</button>
+                <button type="button" class="fast-cash-btn" data-val="10">$10</button>
+                <button type="button" class="fast-cash-btn" data-val="20">$20</button>
+                <button type="button" class="fast-cash-btn" data-val="50">$50</button>
+                <button type="button" class="fast-cash-btn" data-val="100">$100</button>
+                <button type="button" class="fast-cash-btn riel-btn" data-val="2.5" title="10,000 Riel">៛10k</button>
+                <button type="button" class="fast-cash-btn riel-btn" data-val="5.0" title="20,000 Riel">៛20k</button>
+                <button type="button" class="fast-cash-btn riel-btn" data-val="12.5" title="50,000 Riel">៛50k</button>
+              </div>
+
+              <div class="numeric-touch-keypad">
+                <button type="button" class="num-key" data-key="1">1</button>
+                <button type="button" class="num-key" data-key="2">2</button>
+                <button type="button" class="num-key" data-key="3">3</button>
+                <button type="button" class="num-key" data-key="4">4</button>
+                <button type="button" class="num-key" data-key="5">5</button>
+                <button type="button" class="num-key" data-key="6">6</button>
+                <button type="button" class="num-key" data-key="7">7</button>
+                <button type="button" class="num-key" data-key="8">8</button>
+                <button type="button" class="num-key" data-key="9">9</button>
+                <button type="button" class="num-key dot" data-key=".">.</button>
+                <button type="button" class="num-key" data-key="0">0</button>
+                <button type="button" class="num-key clear" data-key="clear">C</button>
+              </div>
+
+              <div class="change-due-box" id="change-due-banner">
+                <span class="change-label" id="change-status-label" data-i18n="pay.changeDue">Change Due:</span>
+                <div class="change-right-stack">
+                  <span class="change-amount" id="change-due-amount">$0.00</span>
+                  <div class="change-riel-sub" id="change-due-riel">(0 ៛ KHR)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bakong KHQR Pane -->
+            <div class="pay-view-pane" id="pane-qr">
+              <div class="qr-box">
+                <div class="khqr-top-bar">BAKONG • KHQR</div>
+                <div class="qr-code-img">
+                  <svg width="140" height="140" viewBox="0 0 100 100" fill="#0B4F3A">
+                    <rect width="100" height="100" fill="#ffffff"/>
+                    <rect x="8" y="8" width="26" height="26" rx="3" fill="#0B4F3A"/>
+                    <rect x="13" y="13" width="16" height="16" rx="1.5" fill="#ffffff"/>
+                    <rect x="17" y="17" width="8" height="8" rx="1" fill="#0B4F3A"/>
+                    <rect x="66" y="8" width="26" height="26" rx="3" fill="#0B4F3A"/>
+                    <rect x="71" y="13" width="16" height="16" rx="1.5" fill="#ffffff"/>
+                    <rect x="75" y="17" width="8" height="8" rx="1" fill="#0B4F3A"/>
+                    <rect x="8" y="66" width="26" height="26" rx="3" fill="#0B4F3A"/>
+                    <rect x="13" y="71" width="16" height="16" rx="1.5" fill="#ffffff"/>
+                    <rect x="17" y="75" width="8" height="8" rx="1" fill="#0B4F3A"/>
+                    <rect x="42" y="10" width="6" height="6" fill="#0B4F3A"/>
+                    <rect x="52" y="10" width="6" height="14" fill="#0B4F3A"/>
+                    <rect x="42" y="22" width="6" height="14" fill="#0B4F3A"/>
+                    <rect x="10" y="42" width="16" height="6" fill="#0B4F3A"/>
+                    <rect x="24" y="52" width="6" height="8" fill="#0B4F3A"/>
+                    <rect x="42" y="42" width="16" height="16" rx="3" fill="#C29548"/>
+                    <rect x="66" y="42" width="8" height="8" fill="#0B4F3A"/>
+                    <rect x="80" y="42" width="10" height="6" fill="#0B4F3A"/>
+                    <rect x="66" y="56" width="12" height="6" fill="#0B4F3A"/>
+                    <rect x="44" y="68" width="8" height="22" fill="#0B4F3A"/>
+                    <rect x="60" y="74" width="16" height="6" fill="#0B4F3A"/>
+                    <rect x="80" y="68" width="10" height="16" fill="#0B4F3A"/>
+                  </svg>
+                </div>
+                <h3 data-i18n="pay.khqrTitle">ABA / Bakong KHQR Instant Scan</h3>
+                <p data-i18n="pay.khqrDesc">Scan with ABA Mobile, ACLEDA, Wing, Canadia, or any Bakong banking app.</p>
+                <button type="button" class="charge-btn full-width" id="btn-confirm-khqr-instant">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="pay.confirmKhqr">Confirm KHQR Received</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Contactless Card Pane -->
+            <div class="pay-view-pane" id="pane-card">
+              <div class="simulated-card-box">
+                <div class="card-nfc-ring">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                </div>
+                <h3 data-i18n="pay.cardTitle">Contactless Terminal Ready</h3>
+                <p data-i18n="pay.cardDesc">Tap Apple Pay, Google Pay, or insert EMV chip card on the counter reader.</p>
+                <div class="card-brands-chips">
+                  <span class="mod-tag">VISA</span>
+                  <span class="mod-tag">Mastercard</span>
+                  <span class="mod-tag">UnionPay</span>
+                  <span class="mod-tag">Apple Pay</span>
+                </div>
+                <button type="button" class="charge-btn full-width" id="btn-confirm-card-instant">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="pay.approveCard">Approve Card Payment</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Split Bill Pane -->
+            <div class="pay-view-pane" id="pane-split">
+              <div class="simulated-card-box">
+                <h3 data-i18n="pay.splitTitle">Split Check Equally</h3>
+                <p data-i18n="pay.splitDesc">Divide the grand total evenly across dining guests.</p>
+                <div class="split-guests-row">
+                  <button type="button" class="fast-cash-btn split-btn active" data-split="2" data-i18n="pay.guests2">2 Guests</button>
+                  <button type="button" class="fast-cash-btn split-btn" data-split="3" data-i18n="pay.guests3">3 Guests</button>
+                  <button type="button" class="fast-cash-btn split-btn" data-split="4" data-i18n="pay.guests4">4 Guests</button>
+                </div>
+                <div class="split-result-note" id="split-share-display">Per Person: $0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="keypad-modal-footer">
+            <button type="button" class="keypad-cancel-btn" id="pay-modal-cancel" data-i18n="pay.cancel">Cancel</button>
+            <button type="button" class="keypad-pay-btn" id="btn-complete-payment">
+              <span data-i18n="pay.complete">Complete &amp; Print Receipt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: ADD CUSTOMER
+       ======================================================== -->
+  <div class="modal-overlay" id="add-customer-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container compact-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="crm.enrollTitle">Enroll Loyalty Member</h2>
+          <p data-i18n="crm.enrollSub">Register guest profile and award 50 welcome points</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="add-cust-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body form-body">
+        <div class="form-group">
+          <label data-i18n="crm.fullName">Full Name *</label>
+          <input type="text" id="new-cust-name" class="ticket-input" placeholder="e.g. Sophea Chan" data-i18n-placeholder="crm.fullNamePh" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="crm.phoneLabel">Phone Number *</label>
+          <input type="tel" id="new-cust-phone" class="ticket-input" placeholder="e.g. 012 345 678" data-i18n-placeholder="crm.phonePh" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="crm.emailLabel">Email Address (Optional)</label>
+          <input type="email" id="new-cust-email" class="ticket-input" placeholder="e.g. guest@domain.com" data-i18n-placeholder="crm.emailPh">
+        </div>
+        <div class="form-group">
+          <label data-i18n="crm.tierLabel">Membership Tier</label>
+          <select id="new-cust-tier" class="ticket-input">
+            <option value="Regular" data-i18n="crm.tierRegular">Regular Member (50 Welcome Pts)</option>
+            <option value="Silver" data-i18n="crm.tierSilver">Silver Reserve Member</option>
+            <option value="VIP Gold" data-i18n="crm.tierGold">VIP Gold Member</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="small-btn" id="btn-cancel-add-cust" data-i18n="common.cancel">Cancel</button>
+        <button type="button" class="charge-btn" id="btn-save-new-cust">
+          <span data-i18n="crm.createBtn">Create Member Profile</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: ADD TABLE
+       ======================================================== -->
+  <div class="modal-overlay" id="add-table-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container compact-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="modal.addTableTitle">Add Dining Table</h2>
+          <p data-i18n="modal.addTableSub">Create a new seating table and save it to your floor plan</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="add-tbl-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body form-body">
+        <div class="form-group">
+          <label data-i18n="modal.tableName">Table Name / Label *</label>
+          <input type="text" id="new-tbl-name" class="ticket-input" placeholder="e.g. Table 14, Terrace 02, VIP 01" data-i18n-placeholder="modal.tableNamePlaceholder" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="modal.zone">Zone / Floor *</label>
+          <select id="new-tbl-floor" class="ticket-input">
+            <option value="floor-1" data-i18n="zone.mainOpt">Main Dining Hall / សាលធំ</option>
+            <option value="outdoor" data-i18n="zone.outdoorOpt">Terrace &amp; Garden / រានហាល</option>
+            <option value="vip" data-i18n="zone.vipOpt">VIP Lounge / បន្ទប់ VIP</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="modal.shape">Table Shape</label>
+          <div class="shape-choice-group">
+            <button type="button" class="shape-choice-btn active" data-shape="square">
+              <span class="shape-glyph">▢</span>
+              <span data-i18n="modal.shapeSquare">Square</span>
+            </button>
+            <button type="button" class="shape-choice-btn" data-shape="round">
+              <span class="shape-glyph">◯</span>
+              <span data-i18n="modal.shapeRound">Round</span>
+            </button>
+            <button type="button" class="shape-choice-btn" data-shape="rect">
+              <span class="shape-glyph">▭</span>
+              <span data-i18n="modal.shapeBooth">Booth</span>
+            </button>
+          </div>
+          <select id="new-tbl-shape" class="ticket-input" style="display: none;">
+            <option value="square">Square</option>
+            <option value="round">Round</option>
+            <option value="rect">Booth</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="modal.seats">Seating Capacity *</label>
+          <div class="seat-preset-row">
+            <button type="button" class="seat-preset-chip" data-seats="2">2</button>
+            <button type="button" class="seat-preset-chip active" data-seats="4">4</button>
+            <button type="button" class="seat-preset-chip" data-seats="6">6</button>
+            <button type="button" class="seat-preset-chip" data-seats="8">8</button>
+            <button type="button" class="seat-preset-chip" data-seats="10">10</button>
+          </div>
+          <input type="number" id="new-tbl-seats" class="ticket-input" min="1" max="24" value="4" required>
+        </div>
+        <label class="add-tbl-autoselect-row">
+          <input type="checkbox" id="new-tbl-autoselect" checked>
+          <span data-i18n="modal.autoSelectTable">Assign immediately to current ticket</span>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="small-btn" id="btn-cancel-add-tbl" data-i18n="modal.cancel">Cancel</button>
+        <button type="button" class="charge-btn" id="btn-save-new-tbl">
+          <span data-i18n="modal.createTable">Create Table</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: RECORD PURCHASE (BUY)
+       ======================================================== -->
+  <div class="modal-overlay" id="record-buy-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container compact-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="buy.title">Log Inventory Purchase</h2>
+          <p data-i18n="buy.subtitle">Record incoming coffee beans, dairy, bakery ingredients, or packaging</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="record-buy-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body form-body">
+        <div class="form-group">
+          <label data-i18n="buy.itemName">Raw Material / Item Name *</label>
+          <input type="text" id="buy-item-name" class="ticket-input" placeholder="e.g. Single-Origin Arabica Beans 5kg" data-i18n-placeholder="buy.itemNamePh" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label data-i18n="buy.category">Category *</label>
+            <select id="buy-item-category" class="ticket-input">
+              <option value="beans" data-i18n="buy.catBeans">Coffee Beans</option>
+              <option value="dairy" data-i18n="buy.catDairy">Dairy &amp; Milk</option>
+              <option value="syrups" data-i18n="buy.catSyrups">Syrups &amp; Flavors</option>
+              <option value="packaging" data-i18n="buy.catPackaging">Cups &amp; Packaging</option>
+              <option value="bakery" data-i18n="buy.catBakery">Bakery Ingredients</option>
+              <option value="general" data-i18n="buy.catGeneral">General Supplies</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="buy.supplier">Supplier</label>
+            <input type="text" id="buy-item-supplier" class="ticket-input" placeholder="e.g. Phnom Penh Roasters" data-i18n-placeholder="buy.supplierPh">
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label data-i18n="buy.qty">Quantity *</label>
+            <input type="number" id="buy-item-qty" class="ticket-input" min="0.1" step="any" value="1" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="buy.unit">Unit</label>
+            <input type="text" id="buy-item-unit" class="ticket-input" placeholder="kg, L, pcs" data-i18n-placeholder="buy.unitPh" value="kg">
+          </div>
+          <div class="form-group">
+            <label data-i18n="buy.unitCost">Unit Cost ($) *</label>
+            <input type="number" id="buy-item-unit-cost" class="ticket-input" min="0" step="0.01" value="5.00" required>
+          </div>
+        </div>
+
+        <div class="buy-cost-summary-box">
+          <span data-i18n="buy.totalOutflow">Total Outflow Cost</span>
+          <strong id="buy-total-cost-preview">$5.00</strong>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="buy.method">Payment Method</label>
+          <select id="buy-item-payment" class="ticket-input">
+            <option value="Cash" data-i18n="buy.methodCash">Cash Register</option>
+            <option value="Bank Transfer" data-i18n="buy.methodBank">Bank Transfer / KHQR</option>
+            <option value="Credit Terms" data-i18n="buy.methodCredit">Supplier Credit</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="buy.note">Reference / Invoice Note</label>
+          <input type="text" id="buy-item-notes" class="ticket-input" placeholder="e.g. Invoice #INV-9021" data-i18n-placeholder="buy.notePh">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="small-btn" id="btn-cancel-record-buy" data-i18n="common.cancel">Cancel</button>
+        <button type="button" class="charge-btn" id="btn-save-record-buy">
+          <span data-i18n="buy.saveBtn">Save Purchase Record</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: DISCOUNT & COMP AUTHORIZATION
+       ======================================================== -->
+  <div class="modal-overlay" id="discount-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container discount-modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="discount-modal-title" data-i18n="disc.title">Apply Order Discount</h2>
+          <p id="discount-modal-subtitle" data-i18n="disc.subtitle">Configure percentage discount, fixed deduction, or manager comp</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="discount-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body form-body">
+        <div class="discount-mode-tabs">
+          <button type="button" class="disc-mode-tab-btn active" id="btn-mode-pct" data-mode="percent" data-i18n="disc.modePct">% Percentage</button>
+          <button type="button" class="disc-mode-tab-btn" id="btn-mode-fix" data-mode="fixed" data-i18n="disc.modeFix">$ Fixed Amount</button>
+        </div>
+
+        <div class="discount-input-card">
+          <span class="disc-symbol-large" id="disc-symbol-large">%</span>
+          <input type="number" id="discount-modal-val-input" min="0" max="100" step="1" value="10" placeholder="0">
+        </div>
+
+        <div class="discount-modal-grid" id="discount-modal-presets">
+          <button type="button" class="disc-modal-chip" data-mode="percent" data-val="5">5%</button>
+          <button type="button" class="disc-modal-chip active" data-mode="percent" data-val="10">10%</button>
+          <button type="button" class="disc-modal-chip" data-mode="percent" data-val="15">15%</button>
+          <button type="button" class="disc-modal-chip" data-mode="percent" data-val="20">20%</button>
+          <button type="button" class="disc-modal-chip" data-mode="percent" data-val="30" data-i18n="disc.staff30">30% Staff</button>
+          <button type="button" class="disc-modal-chip" data-mode="percent" data-val="50">50%</button>
+          <button type="button" class="disc-modal-chip comp" data-mode="percent" data-val="100" data-i18n="disc.comp100">100% Comp</button>
+        </div>
+
+        <div class="discount-reason-box">
+          <label data-i18n="disc.reasonLabel">Authorization Reason</label>
+          <div class="discount-reason-chips" id="discount-reason-chips">
+            <button type="button" class="reason-pill active" data-reason="Gallery Reserve VIP" data-i18n="disc.rVip">VIP Member</button>
+            <button type="button" class="reason-pill" data-reason="Staff Privilege" data-i18n="disc.rStaff">Staff Privilege</button>
+            <button type="button" class="reason-pill" data-reason="Manager Courtesy" data-i18n="disc.rManager">Manager Courtesy</button>
+            <button type="button" class="reason-pill" data-reason="Birthday Treat" data-i18n="disc.rBirthday">Birthday Treat</button>
+            <button type="button" class="reason-pill" data-reason="Service Recovery" data-i18n="disc.rRecovery">Service Recovery</button>
+            <button type="button" class="reason-pill" data-reason="Promo Campaign" data-i18n="disc.rPromo">Campaign</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="disc.noteLabel">Approved By / Note</label>
+          <input type="text" id="discount-modal-note" class="ticket-input" placeholder="e.g. Approved by Shift Manager Da" data-i18n-placeholder="disc.notePh">
+        </div>
+      </div>
+
+      <div class="modal-footer flex-between">
+        <button type="button" class="small-btn" id="btn-clear-discount-action" data-i18n="disc.removeBtn">Remove Discount</button>
+        <button type="button" class="charge-btn" id="btn-confirm-discount-modal">
+          <span id="btn-confirm-discount-text" data-i18n="disc.applyBtn">Apply Discount</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3: THERMAL TAX INVOICE & RECEIPT
+       ======================================================== -->
+  <div class="modal-overlay" id="receipt-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container receipt-modal-box">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="receipt.title">Official Tax Invoice &amp; Receipt</h2>
+          <p data-i18n="receipt.subtitle">Order recorded in SQLite • Ready for 80mm thermal printer</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="receipt-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="receipt-wrapper">
+        <div class="thermal-receipt" id="thermal-receipt-content"></div>
+      </div>
+
+      <div class="modal-footer receipt-modal-footer">
+        <button type="button" class="small-btn" id="btn-print-receipt">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-i18n="common.print">Print</span>
+        </button>
+        <button type="button" class="small-btn" id="btn-copy-receipt" title="Copy Receipt Text">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="common.copy">Copy</span>
+        </button>
+        <button type="button" class="charge-btn" id="btn-receipt-new-order">
+          <span data-i18n="receipt.nextOrder">Next Order</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 4: QUICK ORDERS QUEUE (KDS)
+       ======================================================== -->
+  <div class="modal-overlay" id="queue-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container wide-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="queue.title">Orders Queue &amp; Kitchen Sync</h2>
+          <p data-i18n="queue.subtitle">Resume held tickets or review recently settled orders</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="queue-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="customizer-section-title" data-i18n="queue.parked">Parked / Held Orders</div>
+        <div class="queue-grid" id="held-orders-grid"></div>
+
+        <div class="customizer-section-title" style="margin-top: 16px;" data-i18n="queue.recent">Recent Completed Orders</div>
+        <div class="queue-grid" id="recent-orders-grid"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-footer-hint" data-i18n="queue.hint">Real-time bar &amp; kitchen sync</span>
+        <button type="button" class="small-btn" id="btn-close-queue" data-i18n="common.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 5: LIVE SHIFT PERFORMANCE INSIGHTS
+       ======================================================== -->
+  <div class="modal-overlay" id="analytics-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container medium-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="analytics.title">Shift Performance Insights</h2>
+          <p data-i18n="analytics.subtitle">Gallery Reserve • Live revenue, ticket velocity, and top sellers</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="analytics-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="stats-metrics-row">
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="analytics.revenue">Total Revenue</div>
+            <div class="stat-number" id="metric-revenue">$0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="analytics.settled">Orders Settled</div>
+            <div class="stat-number" id="metric-orders-count">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="analytics.avg">Avg Ticket</div>
+            <div class="stat-number" id="metric-avg-order">$0.00</div>
+          </div>
+        </div>
+
+        <div class="customizer-section-title" style="margin-top: 14px;" data-i18n="analytics.topItems">Top Best-Selling Items</div>
+        <div class="best-sellers-list" id="best-sellers-container"></div>
+
+        <div class="customizer-section-title" style="margin-top: 16px;" data-i18n="analytics.payDist">Payment Distribution</div>
+        <div class="payment-methods-breakdown" id="payment-breakdown-container"></div>
+
+        <div class="db-info-footer">
+          <span class="db-info-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span><span data-i18n="analytics.storage">Persistent Storage:</span> <strong>SQLite3 (gallery_pos.db)</strong></span>
+          </span>
+          <span class="db-live-pill" data-i18n="analytics.liveSynced">Live Synced</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="small-btn danger" id="btn-reset-demo-sales" data-i18n="analytics.resetDemo">Reset Local Demo Cache</button>
+        <button type="button" class="charge-btn" id="btn-close-analytics" data-i18n="common.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: MOBILE & TABLET TERMINAL ACCESS
+       ======================================================== -->
+  <div class="modal-backdrop" id="mobile-access-modal" aria-hidden="true">
+    <div class="modal-card mobile-qr-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" data-i18n="mobile.title">Mobile &amp; Tablet Terminal</h2>
+          <p class="modal-subtitle" data-i18n="mobile.subtitle">Pair an iPad, iPhone, or Android counter display</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="mobile-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body mobile-qr-body">
+        <div class="mobile-qr-frame">
+          <img src="assets/mobile_qr.png" alt="Mobile POS QR Code">
+        </div>
+        <div class="mobile-qr-cta-label" data-i18n="mobile.scanPrompt">Scan with Device Camera to Launch POS</div>
+        <div class="mobile-qr-links-card">
+          <div class="qr-link-label" data-i18n="mobile.localUrl">Local Network Counter URL</div>
+          <a href="http://localhost:8080" target="_blank" class="qr-link-url">http://localhost:8080</a>
+          <div class="qr-link-label" style="margin-top: 10px;" data-i18n="mobile.lanUrl">LAN Wi-Fi Direct</div>
+          <a href="http://192.168.8.25:8080" target="_blank" class="qr-link-url">http://192.168.8.25:8080</a>
+        </div>
+        <p class="mobile-qr-tip">Install as a native touch app via <strong>Add to Home Screen</strong> in Safari or <strong>Install App</strong> in Chrome.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Cart Strip -->
+  <div class="mobile-cart-bar" id="mobile-cart-bar" style="display: none;">
+    <div class="mobile-cart-info">
+      <span class="mobile-cart-badge" id="mobile-cart-count">0</span>
+      <span class="mobile-cart-total" id="mobile-cart-total">$0.00</span>
+      <span class="mobile-cart-riel" id="mobile-cart-riel">(0 ៛)</span>
+    </div>
+    <button type="button" class="mobile-cart-btn" id="btn-mobile-open-ticket">
+      <span data-i18n="ticket.viewBtn">View Ticket</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-tab active" data-view="pos" id="tab-nav-pos">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="nav.posShort">Menu</span>
+    </button>
+    <button type="button" class="mobile-nav-tab" data-view="tables" id="tab-nav-tables">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18"/><path d="M5 7v11"/><path d="M19 7v11"/><path d="M3 11h18"/></svg>
+      <span data-i18n="nav.tablesShort">Tables</span>
+    </button>
+    <button type="button" class="mobile-nav-tab" data-view="dashboard" id="tab-nav-dashboard">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span data-i18n="nav.dashboardShort">Ledger</span>
+    </button>
+    <button type="button" class="mobile-nav-tab tab-cart-trigger" id="btn-mobile-nav-cart">
+      <div class="tab-icon-wrap">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="tab-badge cart-badge" id="tab-cart-badge">0</span>
+      </div>
+      <span data-i18n="nav.ticketShort">Ticket</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================
+       SECURITY OVERLAY 1: STAFF PIN LOCK SCREEN
+       ======================================================== -->
+  <div class="pin-lock-overlay" id="pin-lock-overlay" role="dialog" aria-modal="true" aria-label="Staff PIN Lock Screen" style="display: none;">
+    <div class="pin-lock-card">
+      <div class="pin-lock-brand">
+        <img src="assets/logo_wordmark.png?v=3.8" alt="Gallery Coffee &amp; Bakery" class="pin-lock-logo" id="pin-lock-logo">
+        <span class="pin-lock-badge" data-i18n="security.terminalLocked">POS Terminal Locked</span>
+      </div>
+
+      <p class="pin-lock-subtitle" data-i18n="security.selectStaffPrompt">Select staff profile and enter 4-digit PIN to unlock</p>
+
+      <div class="pin-staff-selector" id="pin-staff-selector">
+        <!-- Populated dynamically from /api/auth/staff -->
+      </div>
+
+      <div class="pin-dots-display" id="pin-dots-display" aria-label="Entered PIN digits">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-error-msg" id="pin-lock-error" role="alert"></div>
+
+      <div class="pin-keypad-grid" id="pin-lock-keypad">
+        <button type="button" class="pin-key-btn" data-pin-key="1">1</button>
+        <button type="button" class="pin-key-btn" data-pin-key="2">2</button>
+        <button type="button" class="pin-key-btn" data-pin-key="3">3</button>
+        <button type="button" class="pin-key-btn" data-pin-key="4">4</button>
+        <button type="button" class="pin-key-btn" data-pin-key="5">5</button>
+        <button type="button" class="pin-key-btn" data-pin-key="6">6</button>
+        <button type="button" class="pin-key-btn" data-pin-key="7">7</button>
+        <button type="button" class="pin-key-btn" data-pin-key="8">8</button>
+        <button type="button" class="pin-key-btn" data-pin-key="9">9</button>
+        <button type="button" class="pin-key-btn action-key" data-pin-key="clear" data-i18n="security.clearPin">Clear</button>
+        <button type="button" class="pin-key-btn" data-pin-key="0">0</button>
+        <button type="button" class="pin-key-btn action-key" data-pin-key="back" aria-label="Backspace">⌫</button>
+      </div>
+
+      <div class="pin-lock-footer-hint">
+        <span data-i18n="security.defaultPinsHint">Default PINs — Admin: 1234 • Manager: 2580 • Cashier: 0000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SECURITY MODAL 2: MANAGER PIN APPROVAL GATE
+       ======================================================== -->
+  <div class="modal-overlay" id="manager-pin-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container manager-pin-modal-box">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="security.managerApprovalTitle">Manager PIN Required</h2>
+          <p id="manager-pin-reason" data-i18n="security.managerApprovalDesc">Enter a Manager or Admin PIN to authorize this action</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="manager-pin-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body manager-pin-body">
+        <div class="pin-dots-display compact" id="manager-pin-dots">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <div class="pin-error-msg" id="manager-pin-error" role="alert"></div>
+        <div class="pin-keypad-grid compact" id="manager-pin-keypad">
+          <button type="button" class="pin-key-btn" data-mgr-key="1">1</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="2">2</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="3">3</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="4">4</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="5">5</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="6">6</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="7">7</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="8">8</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="9">9</button>
+          <button type="button" class="pin-key-btn action-key" data-mgr-key="clear" data-i18n="security.clearPin">Clear</button>
+          <button type="button" class="pin-key-btn" data-mgr-key="0">0</button>
+          <button type="button" class="pin-key-btn action-key" data-mgr-key="back" aria-label="Backspace">⌫</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="small-btn" id="btn-cancel-manager-pin" data-i18n="common.cancel">Cancel</button>
+        <button type="button" class="charge-btn" id="btn-confirm-manager-pin" data-i18n="security.authorize">Authorize</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 6: STYLE & SECURITY STUDIO
+       ======================================================== -->
+  <div class="modal-overlay" id="security-studio-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container medium-modal studio-modal-box">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 data-i18n="studio.title">Style &amp; Security Studio</h2>
+          <p data-i18n="studio.subtitle">Choose your POS visual theme, layout comfort, auto-lock timer, and staff PIN security</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="studio-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body studio-modal-body">
+        <!-- Section 1: Visual Style Picker -->
+        <div class="studio-section">
+          <div class="customizer-section-title" data-i18n="studio.styleHeading">Visual Design Style</div>
+          <div class="style-cards-grid" id="studio-style-cards">
+            <button type="button" class="style-choice-card active" data-style-card="espresso">
+              <div class="style-card-preview preview-espresso">
+                <span class="preview-dot"></span>
+                <span class="preview-bar"></span>
+              </div>
+              <div class="style-card-info">
+                <strong data-i18n="style.espressoName">Warm Espresso Luxury</strong>
+                <span data-i18n="style.espressoDesc">Cream linen, espresso charcoal &amp; champagne gold</span>
+              </div>
+            </button>
+
+            <button type="button" class="style-choice-card" data-style-card="glass">
+              <div class="style-card-preview preview-glass">
+                <span class="preview-dot"></span>
+                <span class="preview-bar"></span>
+              </div>
+              <div class="style-card-info">
+                <strong data-i18n="style.glassName">Apple Liquid Glass Pro</strong>
+                <span data-i18n="style.glassDesc">Frosted translucency, crisp slate &amp; mint emerald</span>
+              </div>
+            </button>
+
+            <button type="button" class="style-choice-card" data-style-card="midnight">
+              <div class="style-card-preview preview-midnight">
+                <span class="preview-dot"></span>
+                <span class="preview-bar"></span>
+              </div>
+              <div class="style-card-info">
+                <strong data-i18n="style.midnightName">Midnight Barista Dark</strong>
+                <span data-i18n="style.midnightDesc">Low-glare obsidian studio with warm amber-gold</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 2: Layout Density & Idle Auto-Lock -->
+        <div class="studio-section studio-two-col">
+          <div class="studio-control-box">
+            <label class="studio-control-label" data-i18n="studio.densityLabel">Workspace Density</label>
+            <div class="studio-seg-group" id="studio-density-group">
+              <button type="button" class="studio-seg-btn active" data-density="comfortable" data-i18n="studio.comfortable">Comfortable</button>
+              <button type="button" class="studio-seg-btn" data-density="compact" data-i18n="studio.compact">Compact</button>
+            </div>
+          </div>
+
+          <div class="studio-control-box">
+            <label class="studio-control-label" for="studio-autolock-select" data-i18n="studio.autoLockLabel">Idle Auto-Lock Timer</label>
+            <select id="studio-autolock-select" class="studio-select">
+              <option value="0" data-i18n="studio.lockOff">Disabled</option>
+              <option value="120" data-i18n="studio.lock2m">2 Minutes</option>
+              <option value="300" selected data-i18n="studio.lock5m">5 Minutes</option>
+              <option value="900" data-i18n="studio.lock15m">15 Minutes</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Section 3: Active Staff & Change PIN -->
+        <div class="studio-section">
+          <div class="customizer-section-title" data-i18n="studio.securityHeading">Staff Session &amp; PIN Security</div>
+          <div class="studio-staff-banner" id="studio-staff-banner">
+            <div class="studio-staff-left">
+              <div class="operator-avatar" id="studio-staff-avatar">BD</div>
+              <div>
+                <strong id="studio-staff-name">Barista Da</strong>
+                <span id="studio-staff-role">CASHIER • PBKDF2 Encrypted PIN</span>
+              </div>
+            </div>
+            <button type="button" class="small-btn danger" id="btn-studio-lock-now" data-i18n="security.lockNow">Lock Terminal</button>
+          </div>
+
+          <form class="studio-pin-form" id="studio-change-pin-form">
+            <input type="password" id="input-current-pin" class="studio-input" inputmode="numeric" maxlength="6" placeholder="Current PIN" data-i18n-placeholder="security.currentPinPlaceholder" autocomplete="off">
+            <input type="password" id="input-new-pin" class="studio-input" inputmode="numeric" maxlength="6" placeholder="New 4-6 Digit PIN" data-i18n-placeholder="security.newPinPlaceholder" autocomplete="off">
+            <button type="submit" class="small-btn primary" id="btn-save-new-pin" data-i18n="security.updatePin">Update PIN</button>
+          </form>
+        </div>
+
+        <!-- Section 4: Recent Security Audit Log (Manager / Admin) -->
+        <div class="studio-section" id="studio-audit-section">
+          <div class="studio-audit-head">
+            <div class="customizer-section-title" style="margin-bottom: 0;" data-i18n="studio.auditHeading">Recent Security Audit Log</div>
+            <button type="button" class="small-btn" id="btn-refresh-audit" data-i18n="common.refresh">Refresh</button>
+          </div>
+          <div class="studio-audit-list" id="studio-audit-list">
+            <!-- Populated from /api/security/audit -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-footer-hint" data-i18n="studio.securityBadge">Protected by PBKDF2 PIN • RBAC • CSP • Rate Limiting</span>
+        <button type="button" class="charge-btn" id="btn-close-studio" data-i18n="common.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Standalone Application Bundle -->
+  <script src="js/bundle.js?v=5.2"></script></script></script></script></script>
+</body>
+</html>
