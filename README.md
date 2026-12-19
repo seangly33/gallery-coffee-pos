@@ -1,95 +1,95 @@
-# Gallery Coffee & Bakery By Da - Enterprise POS & SQLite Backend System ☕
+# Gallery Coffee & Bakery POS (`ហ្គាឡឺរី កាហ្វេ`)
 
-A complete, production-ready Point of Sale (POS) system and REST backend custom built for **Gallery Coffee & Bakery By Da** (Phnom Penh, Cambodia). Designed with a **porcelain white and crimson red** visual identity, real photographic drinks with transparent cutouts, Cambodian Riel (KHR) currency integration, and an ACID-compliant **SQLite3 + Flask** backend.
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Backend-Flask_%2B_SQLite3-000000?style=flat&logo=flask)](https://flask.palletsprojects.com/)
+[![PWA Ready](https://img.shields.io/badge/PWA-Offline_Capable-6F4528?style=flat)](manifest.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2d6a4f.svg)](LICENSE)
+
+A full-stack **Point of Sale (POS)** terminal and REST API built for **Gallery Coffee & Bakery**, featuring bilingual **Khmer & English** support, dual-currency checkout (**USD `$` & KHR `៛`**), PIN-based role access control (**Owner / Manager / Cashier**), multi-theme switching, thermal receipt printing, and an ACID-compliant **Flask + SQLite3** backend.
 
 ---
 
-## ✨ System Architecture & Highlights
+## Key Features
 
+- **Bilingual POS UI (`ខ្មែរ / EN`)**: Full Khmer (`Kantumruy Pro`) and English interface with real product photography and transparent drink cutouts.
+- **Dual Currency & Checkout**: Automatic USD/KHR conversion, modifiers (size, sweetness, ice, milk, notes), promo codes, and thermal invoice layout.
+- **Staff PIN RBAC Security**: PBKDF2-hashed staff PIN authentication for **Owner**, **Manager**, and **Cashier** roles with protected management routes.
+- **Commerce & Inventory Hub**: Live sales analytics, order history, table floor plan, online/delivery order tracking, customer loyalty points, and stock decrementing.
+- **Installable PWA**: Includes `manifest.json` and network-first service worker (`sw.js`) for tablet and desktop counter use.
+
+---
+
+## Project Structure
+
+```text
+gallery-coffee-pos/
+├── index.html                  # Main POS terminal shell (PWA)
+├── manifest.json               # Web App Manifest
+├── sw.js                       # Service Worker (network-first app shell)
+├── requirements.txt            # Python dependencies (Flask, Flask-CORS)
+├── LICENSE                     # MIT License
+├── README.md                   # Project documentation
+├── .gitignore                  # Git ignore rules
+├── backend/
+│   ├── server.py               # Flask REST API & static file server (port 8080)
+│   └── db.py                   # SQLite3 schema, PBKDF2 PIN auth & database seeder
+├── css/
+│   └── styles.css              # Multi-theme POS design system & print styles
+├── js/
+│   ├── api.js                  # REST API client
+│   ├── app.js                  # POS state & UI controller
+│   ├── audio.js                # Web Audio tactile sound feedback
+│   ├── data.js                 # Menu catalog & store configuration
+│   └── bundle.js               # Standalone browser bundle
+├── assets/                     # Brand logos, icons, drink cutouts & food photos
+├── database/                   # Local SQLite database directory (gitignored)
+└── tools/                      # Image cutout, branding & bundle build scripts
 ```
-┌────────────────────────────────────────────────────────┐
-│               Frontend POS Terminal UI                 │
-│  - Vanilla HTML5 / Modern CSS Design System / ES Modules│
-│  - 41 Isolated Transparent Drink Cutouts (No posters)  │
-│  - Official Red Gallery Coffee & Bakery Logo           │
-│  - Dual Currency (USD $ + KHR ៛ @ 4,100 riel)          │
-│  - Web Audio API Sound Engine (Tactile feedback)       │
-└──────────────────────────┬─────────────────────────────┘
-                           │ HTTP / REST API (Port 8080)
-┌──────────────────────────▼─────────────────────────────┐
-│                 Python Flask Backend                   │
-│  - Static Asset & Web App Hosting                      │
-│  - REST Endpoints: /api/products, /api/orders,         │
-│    /api/analytics, /api/customers, /api/status         │
-│  - Automated Stock Decrementing                        │
-│  - Customer Loyalty Rewards Engine (+10 pts / $1)      │
-└──────────────────────────┬─────────────────────────────┘
-                           │ SQLite3 Connection
-┌──────────────────────────▼─────────────────────────────┐
-│            SQLite Database (gallery_pos.db)            │
-│  - Tables: categories, products, orders, order_items,  │
-│    customers, store_settings                           │
-└────────────────────────────────────────────────────────┘
-```
 
 ---
 
-## 📸 Menu & Cutout Pipeline
-
-1. **Precision Transparent Cutouts (`tools/extract_all_perfect_cutouts.py`)**:
-   - Ray-casting boundary isolation separating drinks from promotional poster graphics.
-   - Individual category-tuned background color filters (`bg_coffee`, `bg_eggcream`, `bg_matcha`, `bg_sweetpotato`, `bg_frappe`, `bg_macchiato`, `bg_christmas`, `bg_top10`, `bg_event`).
-   - 3-pixel perimeter erosion (`MinFilter(3)`) and Gaussian anti-aliasing (`GaussianBlur(1.0)`).
-   - 41 distinct PNG drink assets with transparent backgrounds in `assets/drinks/*.png`.
-2. **Gallery Bakery Items**:
-   - Red Berry Danish Croissant, Red Velvet Cream Cheese Cookie, Butter Croissant, Chocolate Fudge Brownie, Blueberry Cream Cheese Danish.
-3. **Floating 3D Cup Presentation**:
-   - Radial ambient backdrop on cards with subtle directional drop-shadow (`drop-shadow(0 8px 12px rgba(0,0,0,0.12))`) and smooth hover lift.
-
----
-
-## 🗄️ SQLite Database Schema (`database/gallery_pos.db`)
-
-- **`categories`**: `id`, `name`, `display_order`
-- **`products`**: `id`, `name`, `khmer_name`, `category_id`, `price`, `description`, `image`, `badge`, `customizable`, `has_milk`, `has_ice`, `color`, `stock_qty`, `is_active`
-- **`orders`**: `id`, `order_number`, `timestamp`, `customer_name`, `customer_phone`, `table_number`, `order_type`, `subtotal`, `tax`, `discount`, `discount_code`, `total`, `payment_method`, `status`, `cashier_name`, `notes`
-- **`order_items`**: `id`, `order_id`, `product_id`, `product_name`, `price`, `qty`, `subtotal`, `modifiers_json`
-- **`customers`**: `id`, `name`, `phone`, `points`, `total_spent`, `visit_count`, `created_at`, `last_visit`
-- **`store_settings`**: Key-value store for store metadata, tax rates, and exchange rates.
-
----
-
-## 🔌 REST API Endpoints
+## REST API Overview
 
 | Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/status` | System health, database engine, product & order counts |
+| --- | --- | --- |
+| `GET` | `/api/status` | System health, DB engine, product & order counts |
 | `GET` | `/api/categories` | List all menu categories |
-| `GET` | `/api/products` | Retrieve active products (supports `?category=` and `?search=`) |
-| `GET` | `/api/products/<id>` | Product details |
-| `PUT` | `/api/products/<id>` | Update price or stock level |
-| `GET` | `/api/orders` | Fetch recent order history with items |
-| `POST` | `/api/orders` | Create order, decrement inventory, and award loyalty points |
-| `GET` | `/api/orders/<id>` | Fetch single order details |
-| `PATCH`| `/api/orders/<id>/status` | Update status (Pending, Preparing, Completed, Cancelled) |
-| `GET` | `/api/analytics` | Real-time sales metrics, payment distribution, and top 5 items |
-| `GET` | `/api/customers` | List registered loyalty customers |
-| `POST`| `/api/customers` | Register new customer |
-| `POST`| `/api/promos/validate` | Validate coupon codes (`WELCOME10`, `VELVET20`, `COFFEE5`, `STAFF`) |
+| `GET` | `/api/products` | List active products (`?category=` & `?search=`) |
+| `PUT` | `/api/products/<id>` | Update product price or stock level |
+| `GET` | `/api/orders` | Recent order history with line items |
+| `POST` | `/api/orders` | Create order, decrement stock & award loyalty points |
+| `PATCH` | `/api/orders/<id>/status` | Update order status (`Pending`, `Preparing`, `Completed`, `Cancelled`) |
+| `GET` | `/api/analytics` | Sales metrics, payment breakdown & top items |
+| `GET` / `POST` | `/api/customers` | List or register loyalty customers |
+| `POST` | `/api/promos/validate` | Validate discount promo codes |
 
 ---
 
-## 🚀 Running the System
-
-To launch both the web frontend and SQLite REST API server on port 8080:
+## Getting Started
 
 ```bash
-# Activate python environment
+# 1. Clone the repository
+git clone https://github.com/seangly33/gallery-coffee-pos.git
+cd gallery-coffee-pos
+
+# 2. Create and activate a virtual environment
+python3 -m venv .venv
 source .venv/bin/activate
 
-# Run the Flask backend
+# 3. Install Python dependencies
+pip install -r requirements.txt
+
+# 4. Initialize and seed the local SQLite database
+python3 backend/db.py
+
+# 5. Start the Flask POS server
 python3 backend/server.py
 ```
 
-Then open your browser to **[http://localhost:8080](http://localhost:8080)**.
-The POS header will display `🟢 SQLite Online (43)` indicating live database synchronization.
+Open **http://localhost:8080** in your browser.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) — © 2026 Soy Seangly.

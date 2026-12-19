@@ -3,14 +3,24 @@
 venv/
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Runtime SQLite database (seed with `python3 backend/db.py`)
+database/*.db
+database/*.sqlite
+database/*.sqlite3
 
 # Local secrets & OS artifacts
 .env
 .env.*
 .DS_Store
+Thumbs.db
 *.log
 *.bak
 
-# Local tooling / scratch
+# Editor & Local Tooling
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .impeccable/
-scratch_test_interactions.js
+scratch_*
